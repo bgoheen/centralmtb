@@ -238,6 +238,29 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   .nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .nav__cta { justify-self: end; }
 }
+
+/* PAGE TOP, compact */
+.page-hero { padding: clamp(36px, 4.5vw, 64px) 0; }
+.page-hero h1 { font-size: clamp(48px, 7.5vw, 104px); line-height: .92; max-width: none; }
+.page-hero__inner { gap: 14px; }
+.page-hero__sub { max-width: 80ch; text-wrap: balance; }
+/* Notes people should not miss */
+.info-box { background: #2E2E2E; border: 0; border-radius: 10px; padding: 20px 24px; color: var(--bone); }
+.info-box strong { color: var(--bone) !important; }
+/* Full-width layouts */
+.content-narrow, .content-wide { max-width: none; }
+.split { display: grid; gap: 48px; }
+.split > * { min-width: 0; }
+.side-photo { width: 100%; border-radius: 14px; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 960px) {
+  .split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
+  .split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split--center { align-items: center; }
+  .sticky { position: sticky; top: 104px; }
+}
+@media (min-width: 960px) { .spend-grid { grid-template-columns: repeat(4, 1fr); } }
+.note-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; padding: clamp(24px, 3vw, 36px); }
+.note-card h3 { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase; margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -249,7 +272,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   <div class="page-hero">
     <div class="topo" aria-hidden="true"></div>
     <div class="page-hero__inner">
-      <h1>Become a<br>Sponsor</h1>
+      <h1>Become a Sponsor</h1>
       <p class="page-hero__sub">Help us keep more kids on bikes.</p>
     </div>
   </div>
@@ -258,12 +281,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
     <div class="wrap">
       <div class="content-narrow">
 
-        <!-- Pitch -->
+        <div class="split split--center"><div><!-- Pitch -->
         <p class="content-prose">The St. Paul Central Mountain Bike Team is a volunteer-run program serving roughly 50 student-athletes in grades 6 through 12 across the St. Paul school district. We are not funded by the school. Every dollar that keeps this team running comes from families, community partners, and sponsors like you.</p>
         <p class="content-prose" style="margin-top:14px">Your sponsorship reaches far beyond the riders. Parents, siblings, and volunteers show up every week at practices and at races across the metro all season long. When your name is on our banner, hundreds of people see it - and they see a business that invests in kids.</p>
         <p class="content-prose" style="margin-top:14px">This is not a donation. It is a partnership. You help us cover the real costs of running a youth cycling team, and we put your business in front of an engaged, community-minded audience.</p>
 
-        <hr class="divider">
+        </div><img class="side-photo" src="/images/sponsor-race-day.jpg" alt="Central MTB riders smiling together on race day"></div><hr class="divider">
 
         <!-- Where it goes -->
         <div class="section-head">
@@ -338,7 +361,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
         <hr class="divider">
 
         <!-- Form -->
-        <div class="section-head" id="sponsor-form">
+        <div class="split"><div><div class="section-head" id="sponsor-form">
           <h2>Let's connect</h2>
         </div>
         <p class="content-prose">Interested in sponsoring the team? Fill out the form below and we will follow up to get things rolling.</p>
@@ -404,8 +427,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           <p>We received your inquiry and will follow up soon. We appreciate your support of Central MTB.</p>
         </div>
 
-        <p class="content-prose" style="margin-top:32px">Rather just send an email? Reach us at <a href="mailto:hello@centralmtb.com" class="content-link">hello@centralmtb.com</a>.</p>
-        <p class="content-prose" style="margin-top:14px;color:var(--bone-low);font-size:16px">Every dollar goes directly to supporting student-athletes. Central MTB is a 100% volunteer-run program with no paid staff.</p>
+        </div><aside class="sticky note-card"><h3>Prefer email?</h3><p class="content-prose" style="margin-top:0">Rather just send an email? Reach us at <a href="mailto:hello@centralmtb.com" class="content-link">hello@centralmtb.com</a>.</p>
+        <p class="content-prose" style="margin-top:14px">Every dollar goes directly to supporting student-athletes. Central MTB is a 100% volunteer-run program with no paid staff.</p></aside></div>
 
       </div>
     </div>

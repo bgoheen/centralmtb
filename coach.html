@@ -173,6 +173,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   .nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .nav__cta { justify-self: end; }
 }
+
+/* PAGE TOP, compact */
+.page-hero { padding: clamp(36px, 4.5vw, 64px) 0; }
+.page-hero h1 { font-size: clamp(48px, 7.5vw, 104px); line-height: .92; max-width: none; }
+.page-hero__inner { gap: 14px; }
+.page-hero__sub { max-width: 80ch; text-wrap: balance; }
+/* Notes people should not miss */
+.info-box { background: #2E2E2E; border: 0; border-radius: 10px; padding: 20px 24px; color: var(--bone); }
+.info-box strong { color: var(--bone) !important; }
+/* Full-width layouts */
+.content-narrow, .content-wide { max-width: none; }
+.split { display: grid; gap: 48px; }
+.split > * { min-width: 0; }
+.side-photo { width: 100%; border-radius: 14px; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 960px) {
+  .split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
+  .split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split--center { align-items: center; }
+  .sticky { position: sticky; top: 104px; }
+}
+
 </style>
 </head>
 <body>
@@ -184,14 +205,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   <div class="page-hero">
     <div class="topo" aria-hidden="true"></div>
     <div class="page-hero__inner">
-      <h1>Become a<br>Coach</h1>
-      <p class="page-hero__sub">Our team is volunteer-run - and we are always looking for help.</p>
+      <h1>Become a Coach</h1>
+      <p class="page-hero__sub">Our team is volunteer-run, and we're always looking for help.</p>
     </div>
   </div>
 
   <section class="section">
     <div class="wrap">
       <div class="content-narrow">
+<div class="split"><div>
 
         <div class="section-head">
           <h2>Make a difference</h2>
@@ -210,8 +232,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           <li>Complete online training <strong>(all levels)</strong></li>
           <li>First aid and CPR certification <strong>(Level 2 and 3)</strong></li>
           <li>Mountain Bike Skills 1: Essentials <strong>(Level 2 and 3)</strong></li>
-          <li>Attend MCA Spring Summit for new coaches <strong>(Level 3)</strong></li>
           <li>Complete field work hours <strong>(Level 2 and 3)</strong></li>
+          <li>Attend MCA Spring Summit for new coaches <strong>(Level 3)</strong></li>
         </ul>
 
         <p class="content-prose">MCA provides comprehensive coach education and will walk you through the entire process. <a href="https://minnesotacycling.org/becoming-a-coach/" target="_blank" rel="noopener" class="content-link">Learn more about becoming a coach on the MCA website.</a></p>
@@ -224,7 +246,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           <a href="/coach-bios" class="btn btn--primary">Meet Our Coaches <span class="arrow" aria-hidden="true">→</span></a>
         </div>
 
-      </div>
+      </div><img class="side-photo sticky" style="aspect-ratio:1" src="/images/coach-and-rider.jpg" alt="Central MTB coach talking with a rider before a race"></div></div>
     </div>
   </section>
 

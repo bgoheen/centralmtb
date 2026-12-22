@@ -227,6 +227,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   .nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .nav__cta { justify-self: end; }
 }
+
+/* PAGE TOP, compact */
+.page-hero { padding: clamp(36px, 4.5vw, 64px) 0; }
+.page-hero h1 { font-size: clamp(48px, 7.5vw, 104px); line-height: .92; max-width: none; }
+.page-hero__inner { gap: 14px; }
+.page-hero__sub { max-width: 80ch; text-wrap: balance; }
+/* Notes people should not miss */
+.info-box { background: #2E2E2E; border: 0; border-radius: 10px; padding: 20px 24px; color: var(--bone); }
+.info-box strong { color: var(--bone) !important; }
+/* Full-width layouts */
+.content-narrow, .content-wide { max-width: none; }
+.split { display: grid; gap: 48px; }
+.split > * { min-width: 0; }
+.side-photo { width: 100%; border-radius: 14px; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 960px) {
+  .split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
+  .split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split--center { align-items: center; }
+  .sticky { position: sticky; top: 104px; }
+}
+.section-head h2.sm { font-size: clamp(30px, 3vw, 42px); }
+.section-head { margin-bottom: 24px; }
+.media-row { margin-top: clamp(48px, 6vw, 80px); }
+.pdf-canvas-wrap { min-height: 260px; }
 </style>
 </head>
 <body>
@@ -238,7 +262,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   <div class="page-hero">
     <div class="topo" aria-hidden="true"></div>
     <div class="page-hero__inner">
-      <h1>Photos &amp;<br>Media</h1>
+      <h1>Photos &amp; Media</h1>
       <p class="page-hero__sub">Season highlights, race photos, and memories from the trails.</p>
     </div>
   </div>
@@ -260,11 +284,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           </iframe>
         </div>
 
-        <hr class="divider">
+        <div class="split split--even media-row">
+          <div>
 
         <!-- 2025 Season Video -->
         <div class="section-head">
-          <h2>2025 Season Highlights</h2>
+          <h2 class="sm">2025 Season Highlights</h2>
         </div>
         <div class="video-wrap">
           <iframe src="https://player.vimeo.com/video/1136280285?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
@@ -274,12 +299,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           </iframe>
         </div>
         <script src="https://player.vimeo.com/api/player.js"></script>
-
-        <hr class="divider">
+          </div>
+          <div>
 
         <!-- 2024 Slideshow -->
         <div class="section-head">
-          <h2>2024 Season Slideshow</h2>
+          <h2 class="sm">2024 Season Slideshow</h2>
         </div>
         <div class="pdf-viewer" id="pdf-viewer">
           <div class="pdf-toolbar">
@@ -292,6 +317,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
             <canvas id="pdf-canvas"></canvas>
           </div>
         </div>
+          </div>
+        </div>
 
       </div>
     </div>
@@ -300,7 +327,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   <section class="cta-final">
     <div class="cta-final__topo" aria-hidden="true"></div>
     <div class="cta-final__inner">
-      <h2>Want to be in next year's video?</h2>
+      <h2>You're up next</h2>
       <p>Join the team and make memories on the trails with us. All skill levels welcome.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="/join" class="btn btn--primary">Join the Team <span class="arrow" aria-hidden="true">→</span></a>

@@ -165,6 +165,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   .nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .nav__cta { justify-self: end; }
 }
+
+/* PAGE TOP, compact */
+.page-hero { padding: clamp(36px, 4.5vw, 64px) 0; }
+.page-hero h1 { font-size: clamp(48px, 7.5vw, 104px); line-height: .92; max-width: none; }
+.page-hero__inner { gap: 14px; }
+.page-hero__sub { max-width: 80ch; text-wrap: balance; }
+/* Notes people should not miss */
+.info-box { background: #2E2E2E; border: 0; border-radius: 10px; padding: 20px 24px; color: var(--bone); }
+.info-box strong { color: var(--bone) !important; }
+/* Full-width layouts */
+.content-narrow, .content-wide { max-width: none; }
+.split { display: grid; gap: 48px; }
+.split > * { min-width: 0; }
+.side-photo { width: 100%; border-radius: 14px; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 960px) {
+  .split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
+  .split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split--center { align-items: center; }
+  .sticky { position: sticky; top: 104px; }
+}
+.role { gap: 8px clamp(48px, 6vw, 96px); margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -176,7 +197,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   <div class="page-hero">
     <div class="topo" aria-hidden="true"></div>
     <div class="page-hero__inner">
-      <h1>Captain<br>Application</h1>
+      <h1>Captain Application</h1>
       <p class="page-hero__sub">Lead your team - apply to be a captain or junior captain.</p>
     </div>
   </div>
@@ -191,24 +212,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
         </div>
         <p class="content-prose">Team captains guide the St. Paul Central mountain bike team, taking on a meaningful leadership role that helps them grow as athletes and leaders.</p>
 
-        <h3 class="content-h3">Eligibility</h3>
+        <div class="split split--even role"><div><h3 class="content-h3">Eligibility</h3>
         <ul class="content-list">
           <li>High school student in the fall</li>
           <li>At least one year on the team prior to serving as a captain</li>
           <li>Proven leadership skills and demonstrated engagement with the team</li>
           <li>May be a captain for multiple years</li>
-        </ul>
-
-        <h3 class="content-h3">Responsibilities</h3>
-        <ul class="content-list">
-          <li>Attend an average of two practices per week, with an emphasis on attending practices at the start of the season to support team engagement</li>
-          <li>At least one captain will attend all races where the team has a rider participating (captains will coordinate)</li>
-          <li>Encourage riders of all levels at practices and races with positive and constructive guidance</li>
-          <li>Model appropriate and respectful behavior and participation at practices and races</li>
-          <li>Coordinate and host at least two informational sessions at St. Paul middle schools in the spring</li>
-          <li>Serve as liaisons for the head coach and the Parent Board, providing counsel, insights, and feedback as needed</li>
-          <li>Serve as a mentor to junior captains, including inclusion in captain communications</li>
-          <li>Work with the head coach to create a mentorship program where experienced riders support and ride alongside newer team members during practices</li>
         </ul>
 
         <h3 class="content-h3">Additional Considerations</h3>
@@ -227,7 +236,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           <li>Head coach will interview candidates beginning late March</li>
         </ul>
 
-        <hr class="divider">
+        </div><div><h3 class="content-h3">Responsibilities</h3>
+        <ul class="content-list">
+          <li>Attend an average of two practices per week, with an emphasis on attending practices at the start of the season to support team engagement</li>
+          <li>At least one captain will attend all races where the team has a rider participating (captains will coordinate)</li>
+          <li>Encourage riders of all levels at practices and races with positive and constructive guidance</li>
+          <li>Model appropriate and respectful behavior and participation at practices and races</li>
+          <li>Coordinate and host at least two informational sessions at St. Paul middle schools in the spring</li>
+          <li>Serve as liaisons for the head coach and the Parent Board, providing counsel, insights, and feedback as needed</li>
+          <li>Serve as a mentor to junior captains, including inclusion in captain communications</li>
+          <li>Work with the head coach to create a mentorship program where experienced riders support and ride alongside newer team members during practices</li>
+        </ul>
+
+        </div></div>
+<hr class="divider">
 
         <!-- JUNIOR CAPTAINS -->
         <div class="section-head">
@@ -235,21 +257,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
         </div>
         <p class="content-prose">We are excited to offer this opportunity for middle school athletes to serve as junior captains!</p>
 
-        <h3 class="content-h3">Eligibility</h3>
+        <div class="split split--even role"><div><h3 class="content-h3">Eligibility</h3>
         <ul class="content-list">
           <li>Middle school student grades 7-8 in the fall</li>
           <li>At least one year on the team prior to serving as a captain</li>
           <li>Proven leadership skills and demonstrated engagement with the team</li>
           <li>May be a captain for multiple years</li>
-        </ul>
-
-        <h3 class="content-h3">Responsibilities</h3>
-        <ul class="content-list">
-          <li>Attend an average of one practice per week</li>
-          <li>Offer support to new riders by welcoming them to practice, checking in during practice, making sure they have someone to talk with after practice</li>
-          <li>Attend middle school race days</li>
-          <li>Help captains with overall captain responsibilities</li>
-          <li>Be receptive to advice and coaching from captains</li>
         </ul>
 
         <h3 class="content-h3">Application Process</h3>
@@ -258,7 +271,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           <li>Head coach will interview candidates beginning late March</li>
         </ul>
 
-        <hr class="divider">
+        </div><div><h3 class="content-h3">Responsibilities</h3>
+        <ul class="content-list">
+          <li>Attend an average of one practice per week</li>
+          <li>Offer support to new riders by welcoming them to practice, checking in during practice, making sure they have someone to talk with after practice</li>
+          <li>Attend middle school race days</li>
+          <li>Help captains with overall captain responsibilities</li>
+          <li>Be receptive to advice and coaching from captains</li>
+        </ul>
+
+        </div></div>
+<hr class="divider">
 
         <!-- APPLICATION STATUS -->
         <div class="section-head">
