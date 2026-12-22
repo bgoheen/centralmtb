@@ -76,7 +76,6 @@
         <li><a href="/girls">Girls Try-It-Ride</a></li>
         <li><a href="/parent-guide">Parent Guide</a></li>
         <li><a href="/equipment-guide">Equipment Guide</a></li>
-        <li><a href="/lettering-criteria">Lettering Criteria</a></li>
       </ul>
     </div>
     <div class="footer__col">
@@ -84,6 +83,7 @@
       <ul>
         <li><a href="/coach-bios">Coach Bios</a></li>
         <li><a href="/captain">Captain Application</a></li>
+        <li><a href="/lettering-criteria">Lettering Criteria</a></li>
         <li><a href="/media">Media</a></li>
       </ul>
     </div>
