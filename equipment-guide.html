@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Equipment Guide | St. Paul Central Mountain Bike Team</title>
-  <meta name="description" content="Complete equipment guide for the St. Paul Central Mountain Bike Team — bike recommendations, helmet, gloves, hydration, trail kits, and optional gear for youth mountain biking.">
+  <meta name="description" content="Complete equipment guide for the St. Paul Central Mountain Bike Team - bike recommendations, helmet, gloves, hydration, trail kits, and optional gear for youth mountain biking.">
   <link rel="canonical" href="https://centralmtb.com/equipment-guide">
   <meta property="og:title" content="Equipment Guide | St. Paul Central Mountain Bike Team">
-  <meta property="og:description" content="Everything you need to gear up for the St. Paul Central MTB team — bikes, helmets, gloves, and more.">
+  <meta property="og:description" content="Everything you need to gear up for the St. Paul Central MTB team - bikes, helmets, gloves, and more.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://centralmtb.com/equipment-guide">
   <meta property="og:image" content="/images/hero-desktop.jpg">
@@ -28,12 +28,13 @@
   --ink-3:       #242424;
   --bone:        #F5F5F5;
   --bone-dim:    #BABABA;
-  --bone-low:    #707070;
+  --bone-low: #9A9A9A;
   --line:        rgba(245,245,245,0.12);
   --line-strong: rgba(245,245,245,0.28);
 
   --acid:        #C2282D;
   --acid-dim:    #D63E43;
+  --acid-text: #F0565B;
   --acid-deep:   #7A1A1D;
 
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -107,8 +108,7 @@ a:focus-visible, button:focus-visible {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .brand { display: inline-flex; align-items: center; line-height: 1; }
-.brand img { height: 44px; width: auto; display: block; transition: transform var(--t-fast) var(--ease); }
-.brand:hover img { transform: rotate(-3deg) scale(1.04); }
+.brand img { height: 44px; width: auto; display: block; }
 
 .nav__links { display: none; gap: 28px; align-items: center; }
 @media (min-width: 960px) { .nav__links { display: inline-flex; } }
@@ -154,10 +154,10 @@ a:focus-visible, button:focus-visible {
 .sheet[data-open="true"] { transform: translateY(0); visibility: visible; }
 .sheet a {
   display: block; font-family: var(--display); font-weight: 800;
-  font-size: clamp(36px, 9vw, 56px); letter-spacing: -0.01em; text-transform: uppercase;
+  font-size: clamp(36px, 9vw, 56px); letter-spacing: 0; text-transform: uppercase;
   color: var(--bone); padding: 14px 0; border-bottom: 1px solid var(--line);
 }
-.sheet a:hover { color: var(--acid); }
+.sheet a:hover { color: var(--acid-text); }
 .sheet__close {
   position: absolute; top: 22px; right: var(--gutter);
   width: 44px; height: 44px;
@@ -180,15 +180,13 @@ a:focus-visible, button:focus-visible {
 }
 .btn--primary {
   background: var(--acid); color: var(--bone);
-  box-shadow: 0 1px 0 rgba(0,0,0,0.2) inset, 0 12px 28px -16px rgba(194,40,45,0.55);
 }
 .btn--primary:hover { background: var(--acid-dim); }
 .btn--primary:active { transform: translateY(1px); }
 .btn--ghost { background: transparent; color: var(--bone); border: 1px solid var(--line-strong); }
 .btn--ghost:hover { background: var(--ink-2); border-color: var(--bone-dim); }
 .btn--small { padding: 10px 16px; font-size: 14px; }
-.btn .arrow { display: inline-block; transition: transform var(--t-med) var(--ease); }
-.btn:hover .arrow { transform: translateX(4px); }
+.btn .arrow { display: inline-block; }
 
 /* ===========================================================
    Topo pattern
@@ -197,18 +195,6 @@ a:focus-visible, button:focus-visible {
   position: absolute; inset: 0; pointer-events: none; opacity: 0.08;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'><g fill='none' stroke='%23F5F5F5' stroke-width='1'><path d='M0,400 Q200,300 400,400 T800,400'/><path d='M0,440 Q200,340 400,440 T800,440'/><path d='M0,480 Q200,380 400,480 T800,480'/><path d='M0,520 Q200,420 400,520 T800,520'/><path d='M0,360 Q200,260 400,360 T800,360'/><path d='M0,320 Q200,220 400,320 T800,320'/><path d='M0,280 Q200,180 400,280 T800,280'/><path d='M0,560 Q200,460 400,560 T800,560'/><path d='M0,600 Q200,500 400,600 T800,600'/></g></svg>");
   background-size: 800px 800px;
-}
-
-/* ===========================================================
-   Section label utility
-   =========================================================== */
-.section__label {
-  display: inline-flex; align-items: center; gap: 12px;
-  font-family: var(--display); font-weight: 700; font-size: 13px;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin-bottom: 16px;
-}
-.section__label .num {
-  font-size: 12px; border: 1px solid var(--acid); padding: 2px 6px; border-radius: 2px;
 }
 
 /* ===========================================================
@@ -228,10 +214,10 @@ a:focus-visible, button:focus-visible {
 .page-hero h1 {
   font-family: var(--display); font-weight: 900;
   font-size: clamp(56px, 11vw, 150px);
-  line-height: 0.86; letter-spacing: -0.025em; text-transform: uppercase;
+  line-height: 0.86; letter-spacing: -0.008em; text-transform: uppercase;
   color: var(--bone); text-wrap: balance; max-width: 14ch;
 }
-.page-hero h1 em { font-style: normal; color: var(--acid); }
+.page-hero h1 em { font-style: normal; }
 .page-hero__sub {
   font-size: clamp(17px, 1.5vw, 19px); color: var(--bone-dim);
   max-width: 56ch; line-height: 1.55;
@@ -240,48 +226,9 @@ a:focus-visible, button:focus-visible {
 /* ===========================================================
    Two-column layout
    =========================================================== */
-.content-layout {
-  display: grid; grid-template-columns: 1fr;
-  gap: clamp(40px, 6vw, 80px); align-items: start;
-  padding: var(--section-y) 0;
-  max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter);
-}
-@media (min-width: 1024px) {
-  .content-layout { grid-template-columns: 1fr 280px; gap: clamp(40px, 5vw, 70px); }
-}
+.content-layout { display: block; }
 
-/* ===========================================================
-   Sidebar
-   =========================================================== */
-.sidebar { position: sticky; top: 84px; display: none; }
-@media (min-width: 1024px) { .sidebar { display: block; } }
-.sidebar__card {
-  background: var(--ink-2); border: 1px solid var(--line);
-  border-radius: 14px; overflow: hidden;
-}
-.sidebar__section { padding: 22px 24px; border-bottom: 1px solid var(--line); }
-.sidebar__section:last-child { border-bottom: 0; }
-.sidebar__heading {
-  font-family: var(--display); font-weight: 700; font-size: 11px;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--bone-low); margin-bottom: 14px;
-}
-.sidebar__nav { display: grid; gap: 2px; }
-.sidebar__nav a {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--display); font-weight: 700; font-size: 15px;
-  letter-spacing: 0.02em; text-transform: uppercase;
-  color: var(--bone-dim); padding: 9px 12px; border-radius: 6px;
-  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
-}
-.sidebar__nav a::before {
-  content: ""; display: block; width: 5px; height: 5px;
-  background: var(--acid-deep); border-radius: 50%; flex-shrink: 0;
-  transition: background var(--t-fast) var(--ease);
-}
-.sidebar__nav a:hover { color: var(--bone); background: rgba(245,245,245,0.04); }
-.sidebar__nav a:hover::before { background: var(--acid); }
-.sidebar__cta { padding: 22px 24px; }
-.sidebar__cta .btn { width: 100%; justify-content: center; }
+
 
 /* ===========================================================
    Content sections
@@ -296,11 +243,11 @@ a:focus-visible, button:focus-visible {
 .section-head { margin-bottom: clamp(28px, 4vw, 44px); }
 .section-head h2 {
   font-family: var(--display); font-weight: 900;
-  font-size: clamp(34px, 5vw, 58px);
-  line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase;
+  font-size: clamp(38px, 5.6vw, 72px);
+  line-height: 0.92; letter-spacing: 0; text-transform: uppercase;
   color: var(--bone); margin-top: 10px;
 }
-.section-head h2 em { font-style: normal; color: var(--acid); }
+.section-head h2 em { font-style: normal; }
 
 /* ===========================================================
    Gear items - card-based layout
@@ -317,26 +264,17 @@ a:focus-visible, button:focus-visible {
   border-radius: 14px; padding: clamp(22px, 3vw, 32px);
   transition: border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease);
 }
-.gear-card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
 .gear-card--wide {
   grid-column: 1 / -1;
-}
-.gear-card__label {
-  font-family: var(--display); font-weight: 700; font-size: 11px;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin-bottom: 10px;
-  display: flex; align-items: center; gap: 8px;
-}
-.gear-card__label .dot {
-  width: 5px; height: 5px; background: var(--acid); border-radius: 50%; flex-shrink: 0;
 }
 .gear-card h3 {
   font-family: var(--display); font-weight: 800;
   font-size: clamp(22px, 2.5vw, 32px); line-height: 1;
-  letter-spacing: -0.01em; text-transform: uppercase;
+  letter-spacing: 0; text-transform: uppercase;
   color: var(--bone); margin-bottom: 16px;
 }
 .gear-card p {
-  font-size: 15.5px; color: var(--bone-dim); line-height: 1.65;
+  font-size: 17px; color: var(--bone-dim); line-height: 1.65;
 }
 .gear-card p + p { margin-top: 12px; }
 .gear-card ul {
@@ -344,7 +282,7 @@ a:focus-visible, button:focus-visible {
 }
 .gear-card ul li {
   display: block; padding-left: 18px; position: relative;
-  color: var(--bone-dim); font-size: 15.5px; line-height: 1.6;
+  color: var(--bone-dim); font-size: 17px; line-height: 1.6;
 }
 .gear-card ul li::before {
   content: ""; position: absolute; left: 0; top: 0.7em;
@@ -354,13 +292,18 @@ a:focus-visible, button:focus-visible {
 
 /* Tag badge on cards */
 .tag {
-  display: inline-flex;
-  font-family: var(--display); font-weight: 700; font-size: 11px;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  padding: 5px 10px; border-radius: 3px; white-space: nowrap; line-height: 1;
-  margin-bottom: 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+  line-height: 1;
+  justify-self: start;
 }
-.tag--req  { background: var(--acid); color: var(--ink); }
+.tag--req  { background: var(--acid); color: var(--bone); border: 1px solid var(--acid); }
 .tag--rec  { background: transparent; color: var(--bone-dim); border: 1px solid var(--line-strong); }
 .tag--opt  { background: transparent; color: var(--bone-low); border: 1px solid var(--line); }
 
@@ -372,9 +315,9 @@ a:focus-visible, button:focus-visible {
   background: rgba(194,40,45,0.08);
   border: 1px solid rgba(194,40,45,0.22);
   border-radius: 10px; padding: 18px 22px;
-  font-size: 15px; color: var(--bone-dim); line-height: 1.6;
+  font-size: 17px; color: var(--bone-dim); line-height: 1.6;
 }
-.info-box a { color: var(--acid); border-bottom: 1px solid var(--acid-deep); }
+.info-box a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); }
 .info-box a:hover { border-color: var(--acid); }
 
 /* ===========================================================
@@ -391,11 +334,11 @@ a:focus-visible, button:focus-visible {
 .cta-final h2 {
   font-family: var(--display); font-weight: 900;
   font-size: clamp(56px, 12vw, 160px);
-  line-height: 0.86; letter-spacing: -0.025em; text-transform: uppercase;
-  color: var(--ink); text-wrap: balance; max-width: 14ch;
+  line-height: 0.86; letter-spacing: -0.008em; text-transform: uppercase;
+  color: var(--bone); text-wrap: balance; max-width: 14ch;
 }
 .cta-final p {
-  font-size: clamp(17px, 1.5vw, 19px); color: rgba(10,10,10,0.78);
+  font-size: clamp(17px, 1.5vw, 19px); color: var(--bone);
   max-width: 56ch; line-height: 1.55;
 }
 .cta-final .btn--primary {
@@ -403,7 +346,7 @@ a:focus-visible, button:focus-visible {
   box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset;
 }
 .cta-final .btn--primary:hover { background: #1A1A1A; }
-.cta-final .btn--ghost { border-color: rgba(255,255,255,0.6); color: var(--ink); }
+.cta-final .btn--ghost { border-color: rgba(255,255,255,0.6); color: var(--bone); }
 .cta-final .btn--ghost:hover { background: transparent; border-color: rgba(255,255,255,0.9); }
 .cta-final__topo {
   position: absolute; inset: 0; opacity: 0.16; z-index: 1; pointer-events: none;
@@ -445,7 +388,7 @@ a:focus-visible, button:focus-visible {
   body { font-size: 17px; }
   .gear-card p,
   .gear-card ul li { font-size: 17px; }
-  .info-box { font-size: 16.5px; }
+  .info-box { font-size: 17px; }
   .footer__col a { font-size: 16px; }
   .footer__brand p { font-size: 14px; }
 }
@@ -464,6 +407,23 @@ a:focus-visible, button:focus-visible {
   color: var(--bone); border-color: var(--acid); background: rgba(194,40,45,0.08);
 }
 
+
+.gear-card__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.gear-card__head h3, .gear-card__head .tag { margin: 0; }
+
+/* Comfortable line lengths and even spacing under headlines */
+.content-prose, .content-list, .req-list, .expect-list { max-width: 76ch; }
+.gear-card p, .gear-card ul { max-width: 92ch; }
+.content-h2 { margin-bottom: 22px; }
+.coach-cta h2 { margin-bottom: 14px; }
+
+.content-layout { max-width: var(--maxw); margin: 0 auto; padding: var(--section-y) var(--gutter); }
+
+/* Menu: links truly centered */
+@media (min-width: 960px) {
+  .nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .nav__cta { justify-self: end; }
+}
 </style>
 </head>
 <body>
@@ -479,7 +439,7 @@ a:focus-visible, button:focus-visible {
   <div class="page-hero">
     <div class="topo" aria-hidden="true"></div>
     <div class="page-hero__inner">
-      <h1>Equipment<br><em>Guide.</em></h1>
+      <h1>Equipment<br>Guide</h1>
       <p class="page-hero__sub">What to buy, what to look for, and what to skip - advice from our coaching staff.</p>
     </div>
   </div>
@@ -493,17 +453,14 @@ a:focus-visible, button:focus-visible {
       <!-- REQUIRED -->
       <div class="content-section" id="required">
         <div class="section-head">
-          <div class="section__label"><span class="num">01</span> Required</div>
-          <h2>Required <em>gear.</em></h2>
+          <h2>Required gear</h2>
         </div>
 
         <div class="gear-grid">
 
           <!-- Bike - wide card -->
           <div class="gear-card gear-card--wide" id="bike">
-            <div class="gear-card__label"><span class="dot"></span>The Bike</div>
-            <span class="tag tag--req">Required</span>
-            <h3>Mountain Bike</h3>
+            <div class="gear-card__head"><h3>Mountain Bike</h3> <span class="tag tag--req">Required</span></div>
             <ul>
               <li><strong>Suspension:</strong> We recommend front-suspension only for a new rider, as it will keep the cost down.</li>
               <li><strong>Gears:</strong> We recommend a single chain ring in the front and as many gears as possible in the back within your price range. It's one less thing to think about while riding - just a single shifter up and down vs. managing front and rear gears. Less to maintain and less to go wrong.</li>
@@ -518,17 +475,13 @@ a:focus-visible, button:focus-visible {
 
           <!-- Helmet -->
           <div class="gear-card" id="helmet">
-            <div class="gear-card__label"><span class="dot"></span>Head Protection</div>
-            <span class="tag tag--req">Required</span>
-            <h3>Helmet</h3>
+            <div class="gear-card__head"><h3>Helmet</h3> <span class="tag tag--req">Required</span></div>
             <p>A helmet is required. For optimal safety, a MIPS (Multi-directional Impact Protection System) helmet is strongly recommended. If you already own a helmet but are unsure of its effectiveness, consult one of the coaches for guidance.</p>
           </div>
 
           <!-- Hydration -->
           <div class="gear-card" id="hydration">
-            <div class="gear-card__label"><span class="dot"></span>Stay Hydrated</div>
-            <span class="tag tag--req">Required</span>
-            <h3>Hydration</h3>
+            <div class="gear-card__head"><h3>Hydration</h3> <span class="tag tag--req">Required</span></div>
             <ul>
               <li><strong>Water Bottles:</strong> 1-2 bottles depending on weather conditions. Even in cold conditions, hydration is critical to sustaining your body while riding.</li>
               <li><strong>Water Pack:</strong> A hydration pack (e.g. Camelbak) is often easier to manage - it can't fall off your bike.</li>
@@ -541,44 +494,33 @@ a:focus-visible, button:focus-visible {
       <!-- OPTIONAL -->
       <div class="content-section" id="optional">
         <div class="section-head">
-          <div class="section__label"><span class="num">02</span> Optional</div>
-          <h2>Optional <em>gear.</em></h2>
+          <h2>Optional gear</h2>
         </div>
 
         <div class="gear-grid">
 
           <div class="gear-card" id="gloves">
-            <div class="gear-card__label"><span class="dot"></span>Hand Protection</div>
-            <span class="tag tag--opt">Optional</span>
-            <h3>Gloves</h3>
+            <div class="gear-card__head"><h3>Gloves</h3> <span class="tag tag--opt">Optional</span></div>
             <p>You're going to run into a tree. Not if, but when. Gloves will keep your fingers from getting scratched up from a fall or from brush on the sides of the trails.</p>
           </div>
 
           <div class="gear-card" id="eyewear">
-            <div class="gear-card__label"><span class="dot"></span>Eye Protection</div>
-            <span class="tag tag--opt">Optional</span>
-            <h3>Eyewear</h3>
+            <div class="gear-card__head"><h3>Eyewear</h3> <span class="tag tag--opt">Optional</span></div>
             <p>Clear or yellow lens glasses are popular. Sunglasses can be too dark for portions of trail riding and can make things unsafe. Strongly recommended because of branches, bugs, and other objects that fly around while riding.</p>
           </div>
 
           <div class="gear-card" id="shoes">
-            <div class="gear-card__label"><span class="dot"></span>Footwear</div>
-            <span class="tag tag--opt">Optional</span>
-            <h3>Clipless Shoes</h3>
+            <div class="gear-card__head"><h3>Clipless Shoes</h3> <span class="tag tag--opt">Optional</span></div>
             <p>Clip pedals are for more experienced riders and should be considered after gaining some trail time. Riders converting to clips should get several dozen miles in before racing - getting in and out of clips needs to be second-nature before race day.</p>
           </div>
 
           <div class="gear-card" id="socks">
-            <div class="gear-card__label"><span class="dot"></span>Comfort</div>
-            <span class="tag tag--opt">Optional</span>
-            <h3>Cycling Socks</h3>
+            <div class="gear-card__head"><h3>Cycling Socks</h3> <span class="tag tag--opt">Optional</span></div>
             <p>Wicking cycling socks help keep your feet dry by drawing sweat away from the skin, reducing the risk of blisters and discomfort. Breathable material also prevents overheating during long, intense rides.</p>
           </div>
 
           <div class="gear-card gear-card--wide" id="trail-kit">
-            <div class="gear-card__label"><span class="dot"></span>On-Trail Essentials</div>
-            <span class="tag tag--opt">Optional</span>
-            <h3>Trail Kit</h3>
+            <div class="gear-card__head"><h3>Trail Kit</h3> <span class="tag tag--opt">Optional</span></div>
             <ul>
               <li><strong>Multi-Tool:</strong> Lots of options available - focus on the tools you need for your specific bike that you know how to use.</li>
               <li><strong>Spare Tube(s):</strong> Even if your bike runs tubeless, a spare tube and pump is key to fixing a stubborn flat and preventing a long walk. You'll also need a pair of tire levers.</li>
@@ -587,9 +529,7 @@ a:focus-visible, button:focus-visible {
           </div>
 
           <div class="gear-card gear-card--wide" id="warmers">
-            <div class="gear-card__label"><span class="dot"></span>Season-Long Comfort</div>
-            <span class="tag tag--opt">Optional</span>
-            <h3>Arm &amp; Leg Warmers</h3>
+            <div class="gear-card__head"><h3>Arm &amp; Leg Warmers</h3> <span class="tag tag--opt">Optional</span></div>
             <p>Our season runs from July to October, with weather shifting from summer heat to cooler fall days. Temperature changes can also occur during a single practice or race. Leg and arm warmers are handy for regulating body temperature without bulky gear - compact enough to fit in a pocket but providing real warmth when needed.</p>
           </div>
 
@@ -599,32 +539,6 @@ a:focus-visible, button:focus-visible {
     </div><!-- /content-main -->
 
     <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar__card">
-        <div class="sidebar__section">
-          <div class="sidebar__heading">On This Page</div>
-          <nav class="sidebar__nav" aria-label="Page sections">
-            <a href="#bike">Bike</a>
-            <a href="#helmet">Helmet</a>
-            <a href="#hydration">Hydration</a>
-            <a href="#optional">Optional Gear</a>
-          </nav>
-        </div>
-        <div class="sidebar__section">
-          <div class="sidebar__heading">Related</div>
-          <nav class="sidebar__nav">
-            <a href="/parent-guide#costs">Costs Overview</a>
-            <a href="/parent-guide">Parent Guide</a>
-            <a href="/join">Join the Team</a>
-          </nav>
-        </div>
-        <div class="sidebar__cta">
-          <a href="/join" class="btn btn--primary">
-            Join the Team <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </aside>
 
   </div><!-- /content-layout -->
 
@@ -632,9 +546,6 @@ a:focus-visible, button:focus-visible {
   <section class="cta-final">
     <div class="cta-final__topo" aria-hidden="true"></div>
     <div class="cta-final__inner">
-      <div class="section__label" style="color:var(--ink);opacity:0.75;">
-        <span class="num" style="border-color:var(--ink);color:var(--ink);">03</span> Get Rolling
-      </div>
       <h2>Ready to ride?</h2>
       <p>Got your gear sorted - or close enough? Come ride with us. We'll help fill in the gaps.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
@@ -651,7 +562,6 @@ a:focus-visible, button:focus-visible {
 
 <script>
   // Year
-  document.getElementById('year').textContent = new Date().getFullYear();
 
   // Email hydration (Cloudflare-safe)
   (function(){

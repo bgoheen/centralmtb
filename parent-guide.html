@@ -29,12 +29,13 @@
   --ink-3:       #242424;
   --bone:        #F5F5F5;
   --bone-dim:    #BABABA;
-  --bone-low:    #707070;
+  --bone-low: #9A9A9A;
   --line:        rgba(245,245,245,0.12);
   --line-strong: rgba(245,245,245,0.28);
 
   --acid:        #C2282D;
   --acid-dim:    #D63E43;
+  --acid-text: #F0565B;
   --acid-deep:   #7A1A1D;
 
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -110,9 +111,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .brand { display: inline-flex; align-items: center; line-height: 1; }
 .brand img {
   height: 44px; width: auto; display: block;
-  transition: transform var(--t-fast) var(--ease);
 }
-.brand:hover img { transform: rotate(-3deg) scale(1.04); }
 
 .nav__links { display: none; gap: 28px; align-items: center; }
 @media (min-width: 960px) { .nav__links { display: inline-flex; } }
@@ -162,10 +161,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   display: block;
   font-family: var(--display); font-weight: 800;
   font-size: clamp(36px, 9vw, 56px);
-  letter-spacing: -0.01em; text-transform: uppercase;
+  letter-spacing: 0; text-transform: uppercase;
   color: var(--bone); padding: 14px 0; border-bottom: 1px solid var(--line);
 }
-.sheet a:hover, .sheet a:focus { color: var(--acid); }
+.sheet a:hover, .sheet a:focus { color: var(--acid-text); }
 .sheet__close {
   position: absolute; top: 22px; right: var(--gutter);
   width: 44px; height: 44px;
@@ -190,7 +189,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .btn--primary {
   background: var(--acid); color: var(--bone);
-  box-shadow: 0 1px 0 rgba(0,0,0,0.2) inset, 0 12px 28px -16px rgba(194,40,45,0.55);
 }
 .btn--primary:hover { background: var(--acid-dim); }
 .btn--primary:active { transform: translateY(1px); }
@@ -200,8 +198,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .btn--ghost:hover { background: var(--ink-2); border-color: var(--bone-dim); }
 .btn--ghost:active { transform: translateY(1px); }
 .btn--small { padding: 10px 16px; font-size: 14px; }
-.btn .arrow { display: inline-block; transition: transform var(--t-med) var(--ease); }
-.btn:hover .arrow { transform: translateX(4px); }
+.btn .arrow { display: inline-block; }
 
 /* ===========================================================
    Topo pattern utility
@@ -217,23 +214,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    =========================================================== */
 .section { position: relative; padding: var(--section-y) 0; }
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
-
-.section__label {
-  display: inline-flex; align-items: center; gap: 12px;
-  font-family: var(--display); font-weight: 700; font-size: 13px;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--bone-dim); margin-bottom: 16px;
-}
-.section__label .num {
-  font-size: 12px; background: transparent; border: 1px solid var(--bone-low);
-  padding: 2px 6px; border-radius: 2px;
-}
 .section__title {
   font-family: var(--display); font-weight: 900;
   font-size: clamp(42px, 7vw, 88px);
-  line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase;
+  line-height: 0.92; letter-spacing: 0; text-transform: uppercase;
   text-wrap: balance; max-width: 18ch;
 }
-.section__title em { font-style: normal; color: var(--acid); }
+.section__title em { font-style: normal; }
 .section__lede {
   margin-top: 22px;
   font-size: clamp(17px, 1.5vw, 19px);
@@ -262,84 +249,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter);
   display: grid; gap: 20px;
 }
-.breadcrumb {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--display); font-weight: 700; font-size: 13px;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--bone-low);
-}
-.breadcrumb a { color: var(--bone-low); transition: color var(--t-fast) var(--ease); }
-.breadcrumb a:hover { color: var(--acid); }
-.breadcrumb span { color: var(--acid); font-size: 10px; }
 .page-hero h1 {
   font-family: var(--display); font-weight: 900;
   font-size: clamp(60px, 12vw, 160px);
-  line-height: 0.86; letter-spacing: -0.025em; text-transform: uppercase;
+  line-height: 0.86; letter-spacing: -0.008em; text-transform: uppercase;
   color: var(--bone); text-wrap: balance; max-width: 14ch;
 }
-.page-hero h1 em { font-style: normal; color: var(--acid); }
+.page-hero h1 em { font-style: normal; }
 .page-hero__sub {
   font-size: clamp(17px, 1.5vw, 19px); color: var(--bone-dim);
   max-width: 56ch; line-height: 1.55;
 }
-.page-hero__sub a { color: var(--acid); border-bottom: 1px solid var(--acid-deep); }
+.page-hero__sub a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); }
 .page-hero__sub a:hover { border-bottom-color: var(--acid); }
 
 /* ===========================================================
    Two-column layout: content + sidebar
    =========================================================== */
-.content-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(40px, 6vw, 80px);
-  align-items: start;
-}
-@media (min-width: 1024px) {
-  .content-layout {
-    grid-template-columns: 1fr 280px;
-    gap: clamp(40px, 5vw, 70px);
-  }
-}
+.content-layout { display: block; }
+
 
 .content-main { display: grid; gap: 0; }
 
-/* Sticky sidebar */
-.sidebar {
-  position: sticky; top: 84px;
-  display: none;
-}
-@media (min-width: 1024px) {
-  .sidebar { display: block; }
-}
-.sidebar__card {
-  background: var(--ink-2);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-}
-.sidebar__section { padding: 22px 24px; border-bottom: 1px solid var(--line); }
-.sidebar__section:last-child { border-bottom: 0; }
-.sidebar__heading {
-  font-family: var(--display); font-weight: 700; font-size: 11px;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--bone-low);
-  margin-bottom: 14px;
-}
-.sidebar__nav { display: grid; gap: 2px; }
-.sidebar__nav a {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--display); font-weight: 700; font-size: 15px;
-  letter-spacing: 0.02em; text-transform: uppercase;
-  color: var(--bone-dim); padding: 9px 12px; border-radius: 6px;
-  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
-}
-.sidebar__nav a::before {
-  content: ""; display: block; width: 5px; height: 5px;
-  background: var(--acid-deep); border-radius: 50%; flex-shrink: 0;
-  transition: background var(--t-fast) var(--ease);
-}
-.sidebar__nav a:hover { color: var(--bone); background: rgba(245,245,245,0.04); }
-.sidebar__nav a:hover::before { background: var(--acid); }
-.sidebar__cta { padding: 22px 24px; }
-.sidebar__cta .btn { width: 100%; justify-content: center; }
 
 /* ===========================================================
    Section dividers within content
@@ -354,11 +285,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .section-head { margin-bottom: clamp(32px, 4vw, 50px); }
 .section-head h2 {
   font-family: var(--display); font-weight: 900;
-  font-size: clamp(34px, 5vw, 58px);
-  line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase;
+  font-size: clamp(38px, 5.6vw, 72px);
+  line-height: 0.92; letter-spacing: 0; text-transform: uppercase;
   color: var(--bone); margin-top: 10px;
 }
-.section-head h2 em { font-style: normal; color: var(--acid); }
+.section-head h2 em { font-style: normal; }
 
 /* ===========================================================
    Org cards - 3 up grid
@@ -380,22 +311,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   overflow: hidden;
   transition: border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease);
 }
-.org-card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-.org-card__label {
-  font-family: var(--display); font-weight: 700; font-size: 11px;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--bone-dim);
-  margin-bottom: 10px;
-}
 .org-card h4 {
   font-family: var(--display); font-weight: 800;
   font-size: clamp(22px, 2.5vw, 30px); line-height: 1;
-  letter-spacing: -0.01em; text-transform: uppercase;
+  letter-spacing: 0; text-transform: uppercase;
   color: var(--bone); margin-bottom: 12px;
 }
 .org-card h4 a { color: inherit; border-bottom: 1px solid var(--acid-deep); transition: border-color var(--t-fast) var(--ease); }
 .org-card h4 a:hover { border-color: var(--acid); }
 .org-card p {
-  font-size: 14.5px; color: var(--bone-dim); line-height: 1.6;
+  font-size: 17px; color: var(--bone-dim); line-height: 1.6;
 }
 
 /* ===========================================================
@@ -412,23 +337,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .elig-card {
   background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; padding: 28px;
 }
-.elig-card--yes { border-top: 2px solid var(--acid); }
-.elig-card--no  { border-top: 2px solid var(--bone-low); }
 .elig-card__head {
   display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
 }
 .elig-card__head span {
   font-family: var(--display); font-weight: 800; font-size: 20px;
-  letter-spacing: -0.01em; text-transform: uppercase;
+  letter-spacing: 0; text-transform: uppercase;
 }
-.elig-card--yes .elig-card__head span { color: var(--acid); }
-.elig-card--no  .elig-card__head span { color: var(--bone-low); }
+.elig-card--yes .elig-card__head span { color: var(--bone); }
+.elig-card--no  .elig-card__head span { color: var(--bone); }
 .elig-card ul { list-style: none; display: grid; gap: 10px; }
 .elig-card ul li {
   display: block;
   padding-left: 18px;
   position: relative;
-  color: var(--bone-dim); font-size: 15px; line-height: 1.6;
+  color: var(--bone-dim); font-size: 17px; line-height: 1.6;
 }
 .elig-card ul li::before {
   content: ""; position: absolute; left: 0; top: 0.7em;
@@ -436,7 +359,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .elig-card--yes ul li::before { background: var(--acid); }
 .elig-card--no  ul li::before { background: var(--bone-low); }
-.elig-card ul li a { color: var(--acid); border-bottom: 1px solid var(--acid-deep); }
+.elig-card ul li a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); }
 .elig-card ul li a:hover { border-color: var(--acid); }
 
 .info-box {
@@ -444,9 +367,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   background: rgba(194,40,45,0.08);
   border: 1px solid rgba(194,40,45,0.22);
   border-radius: 10px; padding: 18px 22px;
-  font-size: 14.5px; color: var(--bone-dim); line-height: 1.55;
+  font-size: 17px; color: var(--bone-dim); line-height: 1.55;
 }
-.info-box a { color: var(--acid); border-bottom: 1px solid var(--acid-deep); }
+.info-box a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); }
 .info-box a:hover { border-color: var(--acid); }
 
 /* ===========================================================
@@ -472,21 +395,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .sched-day {
   font-family: var(--display); font-weight: 900; font-size: clamp(22px, 3vw, 32px);
-  letter-spacing: -0.01em; text-transform: uppercase; color: var(--bone);
+  letter-spacing: 0; text-transform: uppercase; color: var(--bone);
 }
 .sched-time {
-  font-family: var(--display); font-weight: 700; font-size: 15px;
-  letter-spacing: 0.06em; color: var(--acid); text-transform: uppercase;
+  font-family: var(--display); font-weight: 700; font-size: 18px;
+  letter-spacing: 0.06em; color: var(--acid-text); text-transform: uppercase;
 }
 .content-prose {
-  font-size: 16px; color: var(--bone-dim); line-height: 1.65;
+  font-size: 17px; color: var(--bone-dim); line-height: 1.65;
   max-width: 68ch;
 }
 .content-prose + .content-prose { margin-top: 14px; }
 .content-prose strong { color: var(--bone); font-weight: 500; }
 .content-prose h3 {
   font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2.5vw, 26px);
-  letter-spacing: -0.01em; text-transform: uppercase;
+  letter-spacing: 0; text-transform: uppercase;
   color: var(--bone); margin-top: 28px; margin-bottom: 10px;
 }
 
@@ -496,36 +419,55 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .cost-table { margin-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
 .cost-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr 124px 84px;
   gap: 18px;
-  align-items: baseline;
-  padding: 20px 0;
+  align-items: center;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
   transition: background var(--t-fast) var(--ease);
 }
 .cost-row:hover { background: rgba(245,245,245,0.02); margin: 0 -12px; padding: 20px 12px; }
 .cost-name {
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(18px, 2vw, 24px); text-transform: uppercase;
-  letter-spacing: -0.005em; color: var(--bone); line-height: 1.1;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 26px);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  color: var(--bone);
+  line-height: 1.1;
 }
 .cost-name small {
-  display: block; font-family: var(--body); font-weight: 400;
-  font-size: 13px; text-transform: none; letter-spacing: 0;
-  color: var(--bone-low); margin-top: 4px;
+  display: block;
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--bone-low);
+  margin-top: 4px;
 }
 .tag {
-  font-family: var(--display); font-weight: 700; font-size: 11px;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  padding: 5px 10px; border-radius: 3px; white-space: nowrap; line-height: 1;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+  line-height: 1;
+  justify-self: start;
 }
-.tag--req  { background: var(--acid); color: var(--ink); }
+.tag--req  { background: var(--acid); color: var(--bone); border: 1px solid var(--acid); }
 .tag--rec  { background: transparent; color: var(--bone-dim); border: 1px solid var(--line-strong); }
 .tag--opt  { background: transparent; color: var(--bone-low); border: 1px solid var(--line); }
 .tag--race { background: var(--ink-3); color: var(--bone); border: 1px solid var(--line); }
 .cost-price {
-  font-family: var(--display); font-weight: 800;
-  font-size: clamp(20px, 2.2vw, 26px); color: var(--bone);
+  text-align: right;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.2vw, 28px);
+  color: var(--bone);
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 600px) {
@@ -539,10 +481,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .tag        { grid-area: tag; justify-self: start; }
 }
 .cost-note {
-  margin-top: 24px; font-size: 14px; color: var(--bone-low);
-  max-width: 60ch; line-height: 1.6;
+  margin-top: 28px;
+  font-size: 17px;
+  color: var(--bone-dim);
+  max-width: 60ch;
 }
-.cost-note a { color: var(--acid); border-bottom: 1px solid var(--acid-deep); }
+.cost-note a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); }
 .cost-note a:hover { border-color: var(--acid); }
 
 /* ===========================================================
@@ -552,30 +496,41 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .faq__item { border-top: 1px solid var(--line); }
 .faq__item:last-child { border-bottom: 1px solid var(--line); }
 .faq__item summary {
-  list-style: none; cursor: pointer; padding: 24px 0;
-  display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(18px, 2vw, 24px); text-transform: uppercase;
-  letter-spacing: -0.005em; color: var(--bone); line-height: 1.15;
+  list-style: none;
+  cursor: pointer;
+  padding: 26px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 26px);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  color: var(--bone);
+  line-height: 1.15;
   transition: color var(--t-fast) var(--ease);
 }
 .faq__item summary::-webkit-details-marker { display: none; }
-.faq__item summary:hover { color: var(--acid); }
+.faq__item summary:hover { color: var(--acid-text); }
 .faq__item .plus {
-  width: 34px; height: 34px;
-  border: 1px solid var(--line-strong); border-radius: 50%;
+  width: 36px; height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
   display: grid; place-items: center;
-  font-family: var(--display); font-weight: 800; font-size: 20px;
-  color: var(--bone-dim);
+  font-size: 0;
+  color: var(--bone);
+  background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
   transition: transform var(--t-med) var(--ease), background var(--t-med) var(--ease), color var(--t-med) var(--ease);
   flex-shrink: 0;
 }
-.faq__item[open] .plus { transform: rotate(45deg); background: var(--acid); color: var(--ink); border-color: var(--acid); }
+.faq__item[open] .plus { transform: rotate(45deg); background-color: var(--acid); color: var(--bone); border-color: var(--acid); }
 .faq__answer {
   padding: 0 0 26px; max-width: 70ch; color: var(--bone-dim);
-  font-size: 16px; line-height: 1.65;
+  font-size: 17px; line-height: 1.65;
 }
-.faq__answer a { color: var(--acid); border-bottom: 1px solid var(--acid-deep); }
+.faq__answer a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); }
 .faq__answer a:hover { border-color: var(--acid); }
 
 /* ===========================================================
@@ -621,11 +576,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .cta-final h2 {
   font-family: var(--display); font-weight: 900;
   font-size: clamp(56px, 12vw, 160px);
-  line-height: 0.86; letter-spacing: -0.025em; text-transform: uppercase;
-  color: var(--ink); text-wrap: balance; max-width: 14ch;
+  line-height: 0.86; letter-spacing: -0.008em; text-transform: uppercase;
+  color: var(--bone); text-wrap: balance; max-width: 14ch;
 }
 .cta-final p {
-  font-size: clamp(17px, 1.5vw, 19px); color: rgba(10,10,10,0.78);
+  font-size: clamp(17px, 1.5vw, 19px); color: var(--bone);
   max-width: 56ch; line-height: 1.55;
 }
 .cta-final .btn--primary {
@@ -633,7 +588,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset;
 }
 .cta-final .btn--primary:hover { background: #1A1A1A; }
-.cta-final .btn--ghost { border-color: rgba(255,255,255,0.6); color: var(--ink); }
+.cta-final .btn--ghost { border-color: rgba(255,255,255,0.6); color: var(--bone); }
 .cta-final .btn--ghost:hover { background: transparent; border-color: rgba(255,255,255,0.9); }
 
 /* ===========================================================
@@ -644,28 +599,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   body { font-size: 17px; }
 
   /* Org cards */
-  .org-card p { font-size: 16px; }
+  .org-card p { font-size: 17px; }
 
   /* Eligibility list items */
-  .elig-card ul li { font-size: 16.5px; }
+  .elig-card ul li { font-size: 17px; }
 
   /* Info boxes */
-  .info-box { font-size: 16px; }
+  .info-box { font-size: 17px; }
 
   /* Schedule time label */
-  .sched-time { font-size: 17px; }
+  .sched-time { font-size: 18px; }
 
   /* Content prose paragraphs */
   .content-prose { font-size: 17px; }
 
   /* Cost table supporting notes */
-  .cost-note { font-size: 15.5px; }
+  .cost-note { font-size: 17px; }
 
   /* FAQ answers */
   .faq__answer { font-size: 17px; }
-
-  /* Sidebar nav (hidden on mobile anyway, but just in case) */
-  .sidebar__nav a { font-size: 16px; }
 }
 
 .cta-final__topo {
@@ -688,6 +640,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: var(--bone); border-color: var(--acid); background: rgba(194,40,45,0.08);
 }
 
+
+/* Comfortable line lengths and even spacing under headlines */
+.content-prose, .content-list, .req-list, .expect-list { max-width: 76ch; }
+.gear-card p, .gear-card ul { max-width: 92ch; }
+.content-h2 { margin-bottom: 22px; }
+.coach-cta h2 { margin-bottom: 14px; }
+
+/* Menu: links truly centered */
+@media (min-width: 960px) {
+  .nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .nav__cta { justify-self: end; }
+}
 </style>
 </head>
 <body>
@@ -704,7 +668,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   <div class="page-hero">
     <div class="topo" aria-hidden="true"></div>
     <div class="page-hero__inner">
-      <h1>Parent<br><em>Guide.</em></h1>
+      <h1>Parent<br>Guide</h1>
       <p class="page-hero__sub">
         Everything you need to know about the St. Paul Central Mountain Bike Team.
         Questions? <a href="mailto:hello@centralmtb.com">Contact us</a>.
@@ -723,22 +687,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
           <!-- Organizations -->
           <div class="content-section" id="overview">
             <div class="section-head">
-              <div class="section__label"><span class="num">01</span> The Organizations</div>
-              <h2>Who's <em>involved.</em></h2>
+              <h2>Who's involved</h2>
             </div>
             <div class="org-grid">
               <div class="org-card">
-                <div class="org-card__label">Your Team</div>
                 <h4>Central MTB</h4>
-                <p>St. Paul Central MTB is a club for riders in 6th–12th grade. We are a volunteer-run program with <a href="/coach-bios" style="color:var(--acid);border-bottom:1px solid var(--acid-deep)">licensed coaches</a> to help mentor, train, and enrich the experience for kids in the sport of mountain biking.</p>
+                <p>St. Paul Central MTB is a club for riders in 6th–12th grade. We are a volunteer-run program with <a href="/coach-bios" style="color:var(--acid-text);border-bottom:1px solid var(--acid-deep)">licensed coaches</a> to help mentor, train, and enrich the experience for kids in the sport of mountain biking.</p>
               </div>
               <div class="org-card">
-                <div class="org-card__label">Our League</div>
                 <h4><a href="https://minnesotacycling.org/" target="_blank" rel="noopener">MCA</a></h4>
                 <p>Founded in 2012, the Minnesota Cycling Association manages races, oversees coach licensing, and handles student-athlete registration. Its mission: strong minds, strong bodies, and strong character.</p>
               </div>
               <div class="org-card">
-                <div class="org-card__label">Female Athletes</div>
                 <h4><a href="https://minnesotacycling.org/mca-grrls/" target="_blank" rel="noopener">MCA GRRLS</a></h4>
                 <p>MCA GRRLS is dedicated to attracting and retaining female student-athletes, coaches, and volunteers - acknowledging that females may need different approaches to feel genuinely welcome.</p>
               </div>
@@ -748,8 +708,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
           <!-- Eligibility -->
           <div class="content-section" id="eligibility">
             <div class="section-head">
-              <div class="section__label"><span class="num">02</span> Eligibility</div>
-              <h2>Who can <em>join.</em></h2>
+              <h2>Who can join</h2>
             </div>
             <div class="elig-grid">
               <div class="elig-card elig-card--yes">
@@ -780,8 +739,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
           <!-- Schedule -->
           <div class="content-section" id="schedule">
             <div class="section-head">
-              <div class="section__label"><span class="num">03</span> Practices</div>
-              <h2>Schedule &amp; <em>transport.</em></h2>
+              <h2>Schedule &amp; transport</h2>
             </div>
             <div class="sched-grid">
               <div class="sched-item">
@@ -798,7 +756,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
               </div>
             </div>
             <p class="content-prose">The season runs from early July through mid-October. Participation is flexible based on your schedule.</p>
-            <h3 class="content-prose" style="font-family:var(--display);font-weight:800;font-size:clamp(20px,2.5vw,26px);letter-spacing:-0.01em;text-transform:uppercase;color:var(--bone);margin-top:32px;margin-bottom:12px;">Transportation</h3>
+            <h3 class="content-prose" style="font-family:var(--display);font-weight:800;font-size:clamp(20px,2.5vw,26px);letter-spacing:0;text-transform:uppercase;color:var(--bone);margin-top:32px;margin-bottom:12px;">Transportation</h3>
             <p class="content-prose">Student athletes and their parents are responsible for transportation to and from practices. If this is an issue, there is a carpool channel in our team app where other parents may be able to help.</p>
             <div class="info-box" style="margin-top:20px">
               <strong style="color:var(--bone)">Note:</strong> MCA rules do not allow coaches to help with transportation.
@@ -808,10 +766,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
           <!-- Equipment & Fees -->
           <div class="content-section" id="costs">
             <div class="section-head">
-              <div class="section__label"><span class="num">04</span> Equipment &amp; Fees</div>
-              <h2>What it <em>costs.</em></h2>
+              <h2>What it costs</h2>
             </div>
-            <p class="content-prose">See the full <a href="/equipment-guide" style="color:var(--acid);border-bottom:1px solid var(--acid-deep)">Equipment Guide</a> for detailed recommendations on bikes, helmets, and gear.</p>
+            <p class="content-prose">See the full <a href="/equipment-guide" style="color:var(--acid-text);border-bottom:1px solid var(--acid-deep)">Equipment Guide</a> for detailed recommendations on bikes, helmets, and gear.</p>
 
             <div class="cost-table">
               <div class="cost-row">
@@ -861,8 +818,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
           <!-- FAQ -->
           <div class="content-section" id="faq">
             <div class="section-head">
-              <div class="section__label"><span class="num">05</span> FAQs</div>
-              <h2>Common <em>questions.</em></h2>
+              <h2>Common questions</h2>
             </div>
             <div class="faq__list">
               <details class="faq__item">
@@ -891,33 +847,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         </div><!-- /content-main -->
 
         <!-- Sidebar -->
-        <aside class="sidebar">
-          <div class="sidebar__card">
-            <div class="sidebar__section">
-              <div class="sidebar__heading">On This Page</div>
-              <nav class="sidebar__nav" aria-label="Page sections">
-                <a href="#overview">Organizations</a>
-                <a href="#eligibility">Eligibility</a>
-                <a href="#schedule">Schedule &amp; Transport</a>
-                <a href="#costs">Equipment &amp; Fees</a>
-                <a href="#faq">FAQs</a>
-              </nav>
-            </div>
-            <div class="sidebar__section">
-              <div class="sidebar__heading">Related</div>
-              <nav class="sidebar__nav">
-                <a href="/equipment-guide">Equipment Guide</a>
-                <a href="/lettering-criteria">Lettering Criteria</a>
-                <a href="/coaches">Coach Bios</a>
-              </nav>
-            </div>
-            <div class="sidebar__cta">
-              <a href="/join" class="btn btn--primary">
-                Join the Team <span class="arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </aside>
 
       </div><!-- /content-layout -->
     </div><!-- /wrap -->
@@ -927,9 +856,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   <section class="cta-final">
     <div class="cta-final__topo" aria-hidden="true"></div>
     <div class="cta-final__inner">
-      <div class="section__label" style="color:var(--ink);opacity:0.75;">
-        <span class="num" style="border-color:var(--ink);color:var(--ink);">06</span> Drop In
-      </div>
       <h2>Ready to ride?</h2>
       <p>Join the team and experience the trails with us - first-timers and seasoned shredders both. We'll teach you the rest.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
