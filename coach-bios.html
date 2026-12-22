@@ -245,12 +245,11 @@ a:focus-visible, button:focus-visible {
    =========================================================== */
 .coaches-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 @media (min-width: 600px) { .coaches-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
 @media (min-width: 900px) { .coaches-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
-@media (min-width: 1200px) { .coaches-grid { grid-template-columns: repeat(5, 1fr); } }
 
 .coach-card {
   cursor: pointer;
@@ -425,18 +424,29 @@ a:focus-visible, button:focus-visible {
    Want to coach CTA strip
    =========================================================== */
 .coach-cta {
-  margin-top: clamp(56px, 8vw, 96px);
-  padding: clamp(40px, 6vw, 72px) clamp(28px, 5vw, 56px);
+  padding: 24px 16px;
   background: var(--ink-2);
   border: 1px solid var(--line);
   border-radius: 16px;
-  display: grid; gap: 24px;
+  display: grid; gap: 18px; align-content: center; justify-items: start;
 }
-@media (min-width: 720px) {
-  .coach-cta {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
+/* The card fills whatever is left in the last row, however many coaches there are */
+@media (max-width: 599px) {
+  .coach-cta:nth-child(2n+1) { grid-column: 1 / -1; }
+  .coach-cta:nth-child(2n) p { display: none; }
+  .coach-cta .btn { padding-inline: 14px; white-space: nowrap; gap: 8px; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .coach-cta { padding: 28px; }
+  .coach-cta:nth-child(3n+1) { grid-column: 1 / -1; }
+  .coach-cta:nth-child(3n+2) { grid-column: 2 / -1; }
+  .coach-cta:nth-child(3n) p { display: none; }
+}
+@media (min-width: 900px) {
+  .coach-cta { padding: clamp(28px, 4vw, 56px); gap: 24px; }
+  .coach-cta:nth-child(4n+1) { grid-column: 1 / -1; }
+  .coach-cta:nth-child(4n+2) { grid-column: 2 / -1; }
+  .coach-cta:nth-child(4n+3) { grid-column: 3 / -1; }
 }
 .coach-cta__body { display: grid; gap: 10px; }
 .coach-cta h2 {
@@ -785,18 +795,18 @@ a:focus-visible, button:focus-visible {
           </div>
         </div>
 
-      </div><!-- /coaches-grid -->
-
-      <!-- Want to Coach -->
-      <div class="coach-cta">
-        <div class="coach-cta__body">
-          <h2>Want to Coach?</h2>
-          <p>We are always looking for volunteers. Whether you are an experienced rider or just getting started, there is a place for you on our coaching team.</p>
+        <!-- Want to Coach -->
+        <div class="coach-cta">
+          <div class="coach-cta__body">
+            <h2>Want to Coach?</h2>
+            <p>We are always looking for volunteers. Whether you are an experienced rider or just getting started, there is a place for you on our coaching team.</p>
+          </div>
+          <a href="/coach" class="btn btn--primary">
+            Learn More <span class="arrow" aria-hidden="true">→</span>
+          </a>
         </div>
-        <a href="/coach" class="btn btn--primary">
-          Learn More <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
+
+      </div><!-- /coaches-grid -->
 
     </div><!-- /wrap -->
   </section>

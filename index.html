@@ -301,8 +301,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   content: "";
   position: absolute; inset: 0;
   background:
-    radial-gradient(140% 100% at 0% 100%, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.72) 38%, rgba(10,10,10,0.32) 68%, rgba(10,10,10,0) 100%),
-    linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.12) 30%, rgba(10,10,10,0.88) 100%);
+    linear-gradient(180deg, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.08) 30%, rgba(10,10,10,0.72) 62%, rgba(10,10,10,0.9) 100%);
+}
+/* Wider screens: dark on the left behind the text, clear on the right so the fist bump shows */
+@media (min-width: 768px) {
+  .hero__img::after {
+    background:
+      radial-gradient(95% 110% at 0% 75%, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.68) 40%, rgba(10,10,10,0.3) 72%, rgba(10,10,10,0) 100%),
+      linear-gradient(180deg, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.14) 30%, rgba(10,10,10,0.14) 70%, rgba(10,10,10,0.6) 100%);
+  }
 }
 .hero__inner {
   position: relative; z-index: 2;
@@ -1213,7 +1220,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
             <span class="plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            None. Seriously. We welcome riders of every skill level, from people who haven't been on a bike since elementary school to riders who already race. Coaches split practices into ability groups so you ride with people at your pace.
+            None - seriously. We welcome riders of every skill level, from people who haven't been on a bike since elementary school to riders who already race. Coaches split practices into ability groups so you ride with people at your pace.
           </div>
         </details>
 

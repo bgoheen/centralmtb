@@ -66,7 +66,7 @@
         <a href="/" aria-label="Central MTB Home" class="footer__brand-link">
           <img src="/images/logo.png" alt="St. Paul Central Mountain Bike Team" width="127" height="240">
         </a>
-        <p>Youth mountain biking for grades 6&ndash;12. A volunteer-run program affiliated with the Minnesota Cycling Association.</p>
+        <p>Youth mountain biking for grades 6&ndash;12.<br>A volunteer-run program affiliated with the Minnesota Cycling Association.</p>
       </div>
     </div>
     <div class="footer__col">

@@ -687,6 +687,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 /* Cards go darker on the lighter bands so they still stand out */
 .section--bands .content-section:nth-child(even) .elig-card { background: var(--ink); }
+
+/* Season and transportation line up with the practice days above */
+.sched-notes { display: grid; gap: 32px; }
+.br-wide { display: none; }
+@media (min-width: 1280px) { .br-wide { display: inline; } }
+.sched-notes h3 { font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2.5vw, 26px); line-height: 1.2; text-transform: uppercase; color: var(--bone); margin-bottom: 12px; }
+@media (min-width: 860px) {
+  .sched-notes { grid-template-columns: 1fr 2fr; gap: 0; margin-top: 40px; }
+  .sched-notes > div { padding: 0 28px; }
+  .sched-notes .content-prose { max-width: none; }
+}
 </style>
 </head>
 <body>
@@ -789,11 +800,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
                 <span class="sched-time">9 – 11 am</span>
               </div>
             </div>
-            <p class="content-prose">The season runs from early July through mid-October. Participation is flexible based on your schedule.</p>
-            <h3 class="content-prose" style="font-family:var(--display);font-weight:800;font-size:clamp(20px,2.5vw,26px);letter-spacing:0;text-transform:uppercase;color:var(--bone);margin-top:32px;margin-bottom:12px;">Transportation</h3>
+            <div class="sched-notes">
+              <div>
+                <h3>Season</h3>
+                <p class="content-prose">The season runs from early July through <br class="br-wide"><span style="white-space:nowrap">mid-October.</span> Participation is flexible based <br class="br-wide">on your schedule.</p>
+              </div>
+              <div>
+                <h3>Transportation</h3>
             <p class="content-prose">Student athletes and their parents are responsible for transportation to and from practices. If this is an issue, there is a carpool channel in our team app where other parents may be able to help.</p>
             <div class="info-box" style="margin-top:20px">
               <strong style="color:var(--bone)">Note:</strong> MCA rules do not allow coaches to help with transportation.
+            </div>
+              </div>
             </div>
           </div>
 
