@@ -673,6 +673,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .sticky { position: sticky; top: 104px; }
 }
 
+
+/* Alternating full-width bands, same as the homepage */
+.section--bands { padding: 0; }
+.section--bands > .wrap { max-width: none; padding: 0; }
+.section--bands .content-section, .section--bands .content-section:first-child {
+  padding: var(--section-y) max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter)));
+  border-bottom: 0;
+}
+.section--bands .content-section:nth-child(even) {
+  background: var(--ink-2);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+/* Cards go darker on the lighter bands so they still stand out */
+.section--bands .content-section:nth-child(even) .elig-card { background: var(--ink); }
 </style>
 </head>
 <body>
@@ -697,7 +711,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   </div>
 
   <!-- ====== MAIN CONTENT ====== -->
-  <section class="section">
+  <section class="section section--bands">
     <div class="wrap">
       <div class="content-layout">
 
