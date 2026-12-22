@@ -728,7 +728,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-size: 16.5px;
   line-height: 1.65;
 }
-.faq__answer a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); }
+/* No orphan words, and linked text stays on one line */
+.faq__item summary { text-wrap: balance; }
+.faq__answer { text-wrap: pretty; }
+.faq__answer a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); white-space: nowrap; }
 .faq__answer a:hover { border-bottom-color: var(--acid); }
 
 /* ===========================================================
@@ -1243,7 +1246,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
             <span class="plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            None - seriously. We welcome riders of every skill level, from people who haven't been on a bike since elementary school to riders who already race. Coaches split practices into ability groups so you ride with people at your pace. Not sure yet? Come to a free <a href="/try-it-ride">Try-It-Ride</a> or <a href="/girls">Girls Try-It-Ride</a>.
+            None - seriously. We welcome riders of every skill level, from people who haven't been on a bike since elementary school to riders who already race. Coaches split practices into ability groups so you ride with people at your pace. Not sure yet? Come to a free <a href="/try-it-ride">Try-It-Ride</a> or&nbsp;<a href="/girls">Girls&nbsp;Try-It-Ride</a>.
           </div>
         </details>
 
@@ -1253,7 +1256,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
             <span class="plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            A mountain bike (hardtail or full suspension), a helmet (MIPS recommended), and basic gear like gloves and a water bottle. Check the <a href="/equipment-guide">equipment guide</a> for specifics, and <a href="#" data-mail="hello">contact us</a> if you need help finding affordable options - we know the local shops and the used market.
+            A mountain bike (hardtail or full suspension), a helmet (MIPS recommended), and basic gear like gloves and a water bottle. Check the <a href="/equipment-guide">equipment guide</a> for specifics, and <a href="#" data-mail="hello">contact us</a> if you need help finding affordable options - we know the local shops and the&nbsp;used&nbsp;market.
           </div>
         </details>
 
@@ -1263,7 +1266,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
             <span class="plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            Three practices a week - Tuesday and Thursday evenings (5:30–7:30 pm) and Saturday mornings (9–11 am) at Twin Cities trails. The season runs from the first week of July through mid-October. Participation is flexible; we know summer plans happen.
+            Three practices a week - Tuesday and Thursday evenings (5:30–7:30 pm) and Saturday mornings (9–11 am) at Twin Cities trails. The season runs from the first week of July through mid-October. Participation is flexible; we know summer&nbsp;plans&nbsp;happen.
           </div>
         </details>
 
@@ -1273,7 +1276,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
             <span class="plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            Nope. Racing is completely optional. A lot of our riders focus on trail rides and skill-building and never pin on a number. Others go after every race they can. You decide what fits.
+            Nope. Racing is completely optional. A lot of our riders focus on trail rides and skill-building and never pin on a number. Others go after every race they can. You decide&nbsp;what&nbsp;fits.
           </div>
         </details>
 
@@ -1283,7 +1286,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
             <span class="plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            Any middle or high school in St.&nbsp;Paul except Highland Park, grades 6–12. You don't have to go to Central. Highland Park Middle and Senior High students ride with <a href="https://www.spymtb.org/" target="_blank" rel="noopener">SPY MTB</a>. Not sure where you land? <a href="#" data-mail="hello">Drop us a line.</a>
+            Any middle or high school in St.&nbsp;Paul except Highland Park, grades 6–12. You don't have to go to Central. Highland Park Middle and Senior High students ride with <a href="https://www.spymtb.org/" target="_blank" rel="noopener">SPY MTB</a>. Not sure where you land? <a href="#" data-mail="hello">Drop us&nbsp;a&nbsp;line.</a>
           </div>
         </details>
 
@@ -1293,7 +1296,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
             <span class="plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            Team dues are $90 per rider plus a $125 league registration fee. Racing fees are separate and optional. The <a href="#costs">cost breakdown above</a> covers everything end-to-end, including gear estimates.
+            Team dues are $90 per rider plus a $125 league registration fee. Racing fees are separate and optional. The <a href="#costs">cost breakdown above</a> covers everything end-to-end, including&nbsp;gear&nbsp;estimates.
           </div>
         </details>
 
@@ -1351,14 +1354,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
       </div>
 
       <div class="gallery__grid">
-        <a href="/media" class="gallery__item g-marshal reveal"><img src="/images/trail-marshal.jpg" alt="Central MTB racer rounding a red dirt corner as a course marshal waves a flag" loading="lazy"></a>
-        <a href="/media" class="gallery__item g-hammocks reveal"><img src="/images/trail-hammocks.jpg" alt="Central MTB riders laughing together in hammocks between races" loading="lazy"></a>
-        <a href="/media" class="gallery__item g-flag reveal"><img src="/images/trail-flag.jpg" alt="Central MTB riders with medals and the SPC MTB skull and crossbones flag" loading="lazy"></a>
-        <a href="/media" class="gallery__item g-sprint reveal"><img src="/images/trail-sprint.jpg" alt="Central MTB rider in a sprint finish past the crowd" loading="lazy"></a>
-        <a href="/media" class="gallery__item g-coach reveal"><img src="/images/trail-coach.jpg" alt="Central MTB coach talking with a rider before a race" loading="lazy"></a>
-        <a href="/media" class="gallery__item g-woods reveal"><img src="/images/trail-woods.jpg" alt="Central MTB rider leading two racers down a wooded singletrack" loading="lazy"></a>
-        <a href="/media" class="gallery__item g-duo reveal"><img src="/images/trail-duo.jpg" alt="Two Central MTB teammates racing shoulder to shoulder at the front of the pack" loading="lazy"></a>
-        <a href="/media" class="gallery__item g-overlook reveal"><img src="/images/trail-overlook.jpg" alt="Central MTB riders and coaches at a lake overlook during team camp" loading="lazy"></a>
+        <div class="gallery__item g-marshal reveal"><img src="/images/trail-marshal.jpg" alt="Central MTB racer rounding a red dirt corner as a course marshal waves a flag" loading="lazy"></div>
+        <div class="gallery__item g-hammocks reveal"><img src="/images/trail-hammocks.jpg" alt="Central MTB riders laughing together in hammocks between races" loading="lazy"></div>
+        <div class="gallery__item g-flag reveal"><img src="/images/trail-flag.jpg" alt="Central MTB riders with medals and the SPC MTB skull and crossbones flag" loading="lazy"></div>
+        <div class="gallery__item g-sprint reveal"><img src="/images/trail-sprint.jpg" alt="Central MTB rider in a sprint finish past the crowd" loading="lazy"></div>
+        <div class="gallery__item g-coach reveal"><img src="/images/trail-coach.jpg" alt="Central MTB coach talking with a rider before a race" loading="lazy"></div>
+        <div class="gallery__item g-woods reveal"><img src="/images/trail-woods.jpg" alt="Central MTB rider leading two racers down a wooded singletrack" loading="lazy"></div>
+        <div class="gallery__item g-duo reveal"><img src="/images/trail-duo.jpg" alt="Two Central MTB teammates racing shoulder to shoulder at the front of the pack" loading="lazy"></div>
+        <div class="gallery__item g-overlook reveal"><img src="/images/trail-overlook.jpg" alt="Central MTB riders and coaches at a lake overlook during team camp" loading="lazy"></div>
       </div>
     </div>
   </section>

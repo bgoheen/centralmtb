@@ -530,7 +530,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   padding: 0 0 26px; max-width: 70ch; color: var(--bone-dim);
   font-size: 17px; line-height: 1.65;
 }
-.faq__answer a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); }
+/* No orphan words, and linked text stays on one line */
+.faq__item summary { text-wrap: balance; }
+.faq__answer { text-wrap: pretty; }
+.faq__answer a { color: var(--acid-text); border-bottom: 1px solid var(--acid-deep); white-space: nowrap; }
 .faq__answer a:hover { border-color: var(--acid); }
 
 /* ===========================================================
@@ -876,31 +879,31 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
             <div class="faq__list">
               <details class="faq__item">
                 <summary>How do I sign up?<span class="plus" aria-hidden="true">+</span></summary>
-                <div class="faq__answer">Complete <a href="/join">this form</a> and we will send more information about the team and how to join.</div>
+                <div class="faq__answer">Complete <a href="/join">this form</a> and we will send more information about the team and how&nbsp;to&nbsp;join.</div>
               </details>
               <details class="faq__item">
                 <summary>Does my kid have to go to St. Paul Central?<span class="plus" aria-hidden="true">+</span></summary>
-                <div class="faq__answer">No. Students in grades 6–12 at any middle or high school in St. Paul can join, except Highland Park Middle and Highland Park Senior High. Highland Park students ride with <a href="https://www.spymtb.org/" target="_blank" rel="noopener">SPY MTB</a>.</div>
+                <div class="faq__answer">No. Students in grades 6–12 at any middle or high school in St. Paul can join, except Highland Park Middle and Highland Park Senior High. Highland Park students ride with&nbsp;<a href="https://www.spymtb.org/" target="_blank" rel="noopener">SPY&nbsp;MTB</a>.</div>
               </details>
               <details class="faq__item">
                 <summary>Can parents ride?<span class="plus" aria-hidden="true">+</span></summary>
-                <div class="faq__answer">We love having parents that want to help out. You can participate in one ride (after signing a waiver) before you need to register as a coach.</div>
+                <div class="faq__answer">We love having parents that want to help out. You can participate in one ride (after signing a waiver) before you need to register as&nbsp;a&nbsp;coach.</div>
               </details>
               <details class="faq__item">
                 <summary>What's the time commitment?<span class="plus" aria-hidden="true">+</span></summary>
-                <div class="faq__answer">Practices are held Tuesday and Thursday evenings, and Saturday mornings. The season is early July through mid-October. Participation is flexible based on your schedule.</div>
+                <div class="faq__answer">Practices are held Tuesday and Thursday evenings, and Saturday mornings. The season is early July through mid-October. Participation is flexible based on&nbsp;your&nbsp;schedule.</div>
               </details>
               <details class="faq__item">
                 <summary>Is racing required?<span class="plus" aria-hidden="true">+</span></summary>
-                <div class="faq__answer">Participation in races is optional. Students are welcome to join practices and enjoy the sport without racing.</div>
+                <div class="faq__answer">Participation in races is optional. Students are welcome to join practices and enjoy the sport&nbsp;without&nbsp;racing.</div>
               </details>
               <details class="faq__item">
                 <summary>How long are the races?<span class="plus" aria-hidden="true">+</span></summary>
-                <div class="faq__answer">Races are typically a 4-mile cross-country style loop. Length varies per grade: 6th–8th graders do one lap, freshmen and JV2 do two laps, JV3 does three laps, and varsity does four laps.</div>
+                <div class="faq__answer">Races are typically a 4-mile cross-country style loop. Length varies per grade: 6th–8th graders do one lap, freshmen and JV2 do two laps, JV3 does three laps, and varsity does&nbsp;four&nbsp;laps.</div>
               </details>
               <details class="faq__item">
                 <summary>How can my business support the team?<span class="plus" aria-hidden="true">+</span></summary>
-                <div class="faq__answer">We'd love that. See how to <a href="/sponsor">become a sponsor</a>.</div>
+                <div class="faq__answer">We'd love that. See how to <a href="/sponsor">become&nbsp;a&nbsp;sponsor</a>.</div>
               </details>
             </div>
           </div>
