@@ -31,14 +31,17 @@
     .footer__inner { grid-template-columns: 1fr 1fr; gap: 36px 24px !important; }
     .footer__inner > div:first-child { grid-column: 1 / -1; }
     .footer__bottom { display: grid !important; justify-content: stretch !important; justify-items: start; gap: 16px !important; }
-    .footer__social { margin: 0 !important; order: -1; }
+    /* Phones: social links fill the fourth spot in the grid. Wider screens: icon buttons in the bottom row */
+    .footer__social { display: none !important; }
+    .footer__follow a svg { display: inline-block; vertical-align: middle; margin: -4px 10px -2px 0; }
     .footer__made svg { display: inline-block; vertical-align: -2px; margin: 0 2px; }
     @media (min-width: 720px) {
       .footer__inner { grid-template-columns: repeat(3, 1fr); }
       .footer__bottom { grid-template-columns: auto 1fr auto; align-items: center; }
       .footer__copy, .footer__made { white-space: nowrap; }
       .footer__made { justify-self: center; }
-      .footer__social { justify-self: end; order: 0; }
+      .footer__follow { display: none; }
+      .footer__social { display: flex !important; margin: 0 !important; justify-self: end; }
     }
     @media (min-width: 960px) {
       .footer__inner { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 40px clamp(48px, 6vw, 96px) !important; align-items: center; }
@@ -88,6 +91,13 @@
         <li><a href="/sponsor">Become a Sponsor</a></li>
         <li><a href="https://shop.centralmtb.com/">Shop</a></li>
         <li><a href="#" data-mail="hello">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer__col footer__follow">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/spcmtb_official" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@centralmtb" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>TikTok</a></li>
       </ul>
     </div>
   </div>
