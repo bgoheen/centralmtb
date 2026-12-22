@@ -248,8 +248,8 @@ a:focus-visible, button:focus-visible {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
-@media (min-width: 600px) { .coaches-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-@media (min-width: 900px) { .coaches-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+@media (min-width: 600px) { .coaches-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 900px) { .coaches-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
 
 .coach-card {
   cursor: pointer;
@@ -435,6 +435,9 @@ a:focus-visible, button:focus-visible {
   .coach-cta:nth-child(2n+1) { grid-column: 1 / -1; }
   .coach-cta:nth-child(2n) p { display: none; }
   .coach-cta .btn { padding-inline: 14px; white-space: nowrap; gap: 8px; }
+  .coach-cta:nth-child(2n) { grid-template-columns: minmax(0, 1fr); }
+  .coach-cta:nth-child(2n) h2 { font-size: clamp(22px, 7vw, 28px); }
+  .coach-cta:nth-child(2n) .btn { padding-inline: 10px; font-size: 13px; gap: 6px; letter-spacing: 0.02em; }
 }
 @media (min-width: 600px) and (max-width: 899px) {
   .coach-cta { padding: 28px; }
@@ -447,6 +450,9 @@ a:focus-visible, button:focus-visible {
   .coach-cta:nth-child(4n+1) { grid-column: 1 / -1; }
   .coach-cta:nth-child(4n+2) { grid-column: 2 / -1; }
   .coach-cta:nth-child(4n+3) { grid-column: 3 / -1; }
+  .coach-cta:nth-child(4n) { padding: 24px 20px; }
+  .coach-cta:nth-child(4n) h2 { font-size: clamp(30px, 3.2vw, 42px); }
+  .coach-cta:nth-child(4n) p { font-size: 16px; line-height: 1.5; }
 }
 .coach-cta__body { display: grid; gap: 10px; }
 .coach-cta h2 {
@@ -642,22 +648,11 @@ a:focus-visible, button:focus-visible {
         </div>
 
         <div class="coach-card" onclick="openModal(this)" role="button" tabindex="0"
-          data-name="Craig Eckfeldt" data-pronouns="he/him" data-img="/coaches/craig-eckfeldt.jpg"
-          data-bio="Craig has been a lifelong cycling enthusiast who discovered a passion for mountain biking when his son, Ronin, began riding in middle school. In regards to coaching the team, he jokingly sees himself as a bit of an impostor because he's found that coaching has taught him just as much as he's shared.">
-          <img class="coach-card__img" src="/coaches/craig-eckfeldt.jpg" alt="Craig Eckfeldt" loading="lazy">
+          data-name="Craig Schimnich" data-pronouns="he/him" data-img="/coaches/default.jpg"
+          data-bio="">
+          <img class="coach-card__img" src="/coaches/default.jpg" alt="Craig Schimnich" loading="lazy">
           <div class="coach-card__body">
-            <div class="coach-card__name">Craig Eckfeldt</div>
-            <div class="coach-card__pronouns">he/him</div>
-            <div class="coach-card__cue">Read bio</div>
-          </div>
-        </div>
-
-        <div class="coach-card" onclick="openModal(this)" role="button" tabindex="0"
-          data-name="Dan Hohmann" data-pronouns="he/him" data-img="/coaches/daniel-hohmann.jpg"
-          data-bio="Coach Dan has been riding bikes for years and coaching for the last three. As a coach, he focuses on helping riders develop solid foundational skills and challenge their endurance (and their comfort zones) - and most importantly, finding joy in the presence of the ride. If Dan isn't on the Duluth Traverse, you might be able to find him spending time with family, cooking or getting lost in a good book.">
-          <img class="coach-card__img" src="/coaches/daniel-hohmann.jpg" alt="Dan Hohmann" loading="lazy">
-          <div class="coach-card__body">
-            <div class="coach-card__name">Dan Hohmann</div>
+            <div class="coach-card__name">Craig Schimnich</div>
             <div class="coach-card__pronouns">he/him</div>
             <div class="coach-card__cue">Read bio</div>
           </div>
@@ -669,6 +664,17 @@ a:focus-visible, button:focus-visible {
           <img class="coach-card__img" src="/coaches/dan-wheeler.jpg" alt="Dan Wheeler" loading="lazy">
           <div class="coach-card__body">
             <div class="coach-card__name">Dan Wheeler</div>
+            <div class="coach-card__pronouns">he/him</div>
+            <div class="coach-card__cue">Read bio</div>
+          </div>
+        </div>
+
+        <div class="coach-card" onclick="openModal(this)" role="button" tabindex="0"
+          data-name="David Peterson" data-pronouns="he/him" data-img="/coaches/default.jpg"
+          data-bio="">
+          <img class="coach-card__img" src="/coaches/default.jpg" alt="David Peterson" loading="lazy">
+          <div class="coach-card__body">
+            <div class="coach-card__name">David Peterson</div>
             <div class="coach-card__pronouns">he/him</div>
             <div class="coach-card__cue">Read bio</div>
           </div>
@@ -719,6 +725,17 @@ a:focus-visible, button:focus-visible {
         </div>
 
         <div class="coach-card" onclick="openModal(this)" role="button" tabindex="0"
+          data-name="Jessica Wittwer" data-pronouns="she/her" data-img="/coaches/jessica-wittwer.jpg"
+          data-bio="">
+          <img class="coach-card__img" src="/coaches/jessica-wittwer.jpg" alt="Jessica Wittwer" loading="lazy">
+          <div class="coach-card__body">
+            <div class="coach-card__name">Jessica Wittwer</div>
+            <div class="coach-card__pronouns">she/her</div>
+            <div class="coach-card__cue">Read bio</div>
+          </div>
+        </div>
+
+        <div class="coach-card" onclick="openModal(this)" role="button" tabindex="0"
           data-name="Joe Murphy" data-pronouns="he/him" data-img="/coaches/joe-murphy.jpg"
           data-bio="Joe comes to us after gaining experience in the 90s. After taking a hiatus from the sport, he's been back at it for the last 5 years. Coaching feeds his appreciation for the practices and race weekends that take us out into nature. He is an avid fat-biker during the winter months on the River Bottoms trail, fueling the miles with the perennial St. Paul staple, the Pearson's Salted Nut Roll.">
           <img class="coach-card__img" src="/coaches/joe-murphy.jpg" alt="Joe Murphy" loading="lazy">
@@ -730,22 +747,22 @@ a:focus-visible, button:focus-visible {
         </div>
 
         <div class="coach-card" onclick="openModal(this)" role="button" tabindex="0"
-          data-name="Loren Danielson" data-pronouns="he/him" data-img="/coaches/loren-danielson.jpg"
+          data-name="Kaisa Lindfors" data-pronouns="she/her" data-img="/coaches/kaisa-lindfors.jpg"
           data-bio="">
-          <img class="coach-card__img" src="/coaches/loren-danielson.jpg" alt="Loren Danielson" loading="lazy">
+          <img class="coach-card__img" src="/coaches/kaisa-lindfors.jpg" alt="Kaisa Lindfors" loading="lazy">
           <div class="coach-card__body">
-            <div class="coach-card__name">Loren Danielson</div>
-            <div class="coach-card__pronouns">he/him</div>
+            <div class="coach-card__name">Kaisa Lindfors</div>
+            <div class="coach-card__pronouns">she/her</div>
             <div class="coach-card__cue">Read bio</div>
           </div>
         </div>
 
         <div class="coach-card" onclick="openModal(this)" role="button" tabindex="0"
-          data-name="Mike Schnegelberger" data-pronouns="he/him" data-img="/coaches/mike-schnegelberger.jpg"
-          data-bio="">
-          <img class="coach-card__img" src="/coaches/mike-schnegelberger.jpg" alt="Mike Schnegelberger" loading="lazy">
+          data-name="Loren Danielson" data-pronouns="he/him" data-img="/coaches/loren-danielson.jpg"
+          data-bio="Loren was mostly a road cyclist until his son joined the team and he started coaching. The league's coaching resources have boosted his own skills and confidence on the trail, and he also referees a few MCA races each year. His favorite part is working with riders who are new to mountain biking and seeing them learn something they're proud of. Fun fact: he would rather ride up a hill than down it.">
+          <img class="coach-card__img" src="/coaches/loren-danielson.jpg" alt="Loren Danielson" loading="lazy">
           <div class="coach-card__body">
-            <div class="coach-card__name">Mike Schnegelberger</div>
+            <div class="coach-card__name">Loren Danielson</div>
             <div class="coach-card__pronouns">he/him</div>
             <div class="coach-card__cue">Read bio</div>
           </div>
@@ -779,6 +796,17 @@ a:focus-visible, button:focus-visible {
           <img class="coach-card__img" src="/coaches/scott-johnson.jpg" alt="Scott Johnson" loading="lazy">
           <div class="coach-card__body">
             <div class="coach-card__name">Scott Johnson</div>
+            <div class="coach-card__pronouns">he/him</div>
+            <div class="coach-card__cue">Read bio</div>
+          </div>
+        </div>
+
+        <div class="coach-card" onclick="openModal(this)" role="button" tabindex="0"
+          data-name="Starke Mueller" data-pronouns="he/him" data-img="/coaches/default.jpg"
+          data-bio="">
+          <img class="coach-card__img" src="/coaches/default.jpg" alt="Starke Mueller" loading="lazy">
+          <div class="coach-card__body">
+            <div class="coach-card__name">Starke Mueller</div>
             <div class="coach-card__pronouns">he/him</div>
             <div class="coach-card__cue">Read bio</div>
           </div>
