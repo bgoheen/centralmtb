@@ -9,10 +9,30 @@
 <link rel="canonical" href="https://centralmtb.com/">
 <meta property="og:title" content="St. Paul Central Mountain Bike Team | Youth Cycling Saint Paul MN">
 <meta property="og:description" content="Join a supportive community of riders grades 6–12. All skill levels welcome. Twin Cities trails. July–October season.">
-<meta property="og:image" content="/images/hero-desktop.jpg">
+<meta property="og:image" content="https://centralmtb.com/images/hero-desktop.jpg">
 <meta property="og:url" content="https://centralmtb.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="St. Paul Central Mountain Bike Team">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsTeam",
+  "name": "St. Paul Central Mountain Bike Team",
+  "alternateName": ["Central MTB", "SPC MTB"],
+  "description": "Youth mountain bike team for grades 6-12 in St. Paul, Minnesota. All skill levels welcome, racing optional.",
+  "sport": "Mountain biking",
+  "url": "https://centralmtb.com/",
+  "logo": "https://centralmtb.com/images/logo.png",
+  "image": "https://centralmtb.com/images/hero-desktop.jpg",
+  "email": "hello@centralmtb.com",
+  "foundingDate": "2012",
+  "address": { "@type": "PostalAddress", "addressLocality": "St. Paul", "addressRegion": "MN", "addressCountry": "US" },
+  "areaServed": { "@type": "City", "name": "St. Paul, Minnesota" },
+  "memberOf": { "@type": "SportsOrganization", "name": "Minnesota Cycling Association", "url": "https://minnesotacycling.org/" },
+  "sameAs": ["https://www.instagram.com/spcmtb_official", "https://www.tiktok.com/@centralmtb"]
+}
+</script>
 
 <!-- Fonts: Barlow Condensed (display) + Roboto (body) - already in CSP allowlist -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -348,7 +368,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   text-shadow: 0 2px 12px rgba(0,0,0,0.6);
 }
 
-.hero h1 {
+.hero__title {
   font-family: var(--display);
   font-weight: 900;
   font-size: clamp(64px, 14vw, 200px);
@@ -359,7 +379,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   text-wrap: balance;
   max-width: 18ch;
 }
-.hero h1 em {
+.hero__title em {
   font-style: normal;
   color: var(--acid);
 }
@@ -370,6 +390,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: var(--bone-dim);
   line-height: 1.55;
 }
+/* Main heading for Google: first sentence of the intro, styled to match the rest */
+.hero__sub h1, .hero__sub p { display: inline; font: inherit; color: inherit; }
 
 .hero__ctas {
   display: flex;
@@ -997,11 +1019,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         <span class="eyebrow__rest">All Skill Levels · No Experience Needed</span>
       </div>
 
-      <h1>The rides of <em>your</em> life</h1>
+      <p class="hero__title">The rides of <em>your</em> life</p>
 
-      <p class="hero__sub">
-        We're a youth mountain bike team in St.&nbsp;Paul. Twin Cities trails, three practices a week, and the most fun you can have on two wheels. First ride or 50th - you're in!
-      </p>
+      <div class="hero__sub">
+        <h1>We're a youth mountain bike team in St.&nbsp;Paul.</h1>
+        <p>Twin Cities trails, three practices a week, and the most fun you can have on two wheels. First ride or 50th - you're in!</p>
+      </div>
 
       <div class="hero__ctas">
         <a href="/join" class="btn btn--primary">
@@ -1043,7 +1066,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         <p>We're a team, not a tryout. Our coaches teach skills, build confidence, and keep the energy loose. New to mountain biking? We'll teach you everything from balance to berms.</p>
       </div>
       <figure>
-        <img src="/images/team-photo-2026.jpg" alt="St. Paul Central Mountain Bike Team group photo - students and coaches in team jerseys">
+        <img src="/images/team-photo-2026.jpg" alt="St. Paul Central Mountain Bike Team group photo - students and coaches in team jerseys" width="1600" height="696" loading="lazy">
         <figcaption>We ride Lebanon Hills, Battle Creek, Theo Wirth, Carver, Sunfish, and a bunch in between.</figcaption>
       </figure>
     </div>
