@@ -44,8 +44,8 @@
       .footer__social { display: flex !important; margin: 0 !important; justify-self: end; }
     }
     @media (min-width: 960px) {
-      .footer__inner { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 40px clamp(48px, 6vw, 96px) !important; align-items: center; }
-      .footer__inner > div:first-child { grid-column: auto; }
+      .footer__inner { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 40px clamp(48px, 6vw, 96px) !important; align-items: start; }
+      .footer__inner > div:first-child { grid-column: auto; align-self: center; }
       .footer__bottom { grid-template-columns: 1fr auto 1fr; }
     }
   `;
@@ -72,6 +72,8 @@
     <div class="footer__col">
       <h4>Ride</h4>
       <ul>
+        <li><a href="/try-it-ride">Try-It-Ride</a></li>
+        <li><a href="/girls">Girls Try-It-Ride</a></li>
         <li><a href="/parent-guide">Parent Guide</a></li>
         <li><a href="/equipment-guide">Equipment Guide</a></li>
         <li><a href="/lettering-criteria">Lettering Criteria</a></li>
