@@ -135,6 +135,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-dim);
 }
 .form-group label .req { color: var(--acid-text); margin-left: 2px; }
+.form-group label .opt { font-family: var(--body); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--bone-low); }
 
 .form-group input,
 .form-group select,
@@ -327,12 +328,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label for="rider-phone">Rider Phone <span class="req">*</span></label>
-                  <input type="tel" id="rider-phone" name="Rider Phone" required placeholder="(651) 555-1234" maxlength="14" autocomplete="tel">
+                  <label for="rider-phone">Rider Phone <span class="opt">(optional)</span></label>
+                  <input type="tel" id="rider-phone" name="Rider Phone" placeholder="(651) 555-1234" maxlength="14" autocomplete="tel">
                 </div>
                 <div class="form-group">
-                  <label for="rider-email">Rider Email <span class="req">*</span></label>
-                  <input type="email" id="rider-email" name="Rider Email" required autocomplete="email">
+                  <label for="rider-email">Rider Email <span class="opt">(optional)</span></label>
+                  <input type="email" id="rider-email" name="Rider Email" autocomplete="email">
                 </div>
               </div>
               <div class="form-row">
@@ -344,6 +345,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
                     <option>9th</option><option>10th</option><option>11th</option><option>12th</option>
                   </select>
                 </div>
+                <div class="form-group">
+                  <label for="rider-school">School in the Fall <span class="req">*</span></label>
+                  <input type="text" id="rider-school" name="Rider School" required placeholder="School name, or homeschool">
+                </div>
+              </div>
+              <div class="info-box" id="highlandNote" role="status" style="margin:0 0 16px" hidden><strong>Highland Park has its own team.</strong> Highland Park Middle and Senior High students ride with <a href="https://www.spymtb.org/" target="_blank" rel="noopener">SPY MTB</a>.</div>
+              <div class="form-row">
                 <div class="form-group">
                   <label for="rider-gender">Rider Gender <span class="req">*</span></label>
                   <select id="rider-gender" name="Rider Gender" required>
@@ -486,6 +494,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   }
   document.querySelectorAll('input[type="tel"]').forEach(function(el) {
     el.addEventListener('input', formatPhone);
+  });
+
+  // Point Highland Park riders to their own team (Highland Catholic is a different school)
+  document.getElementById('rider-school').addEventListener('input', function() {
+    var isHighland = /highland/i.test(this.value) && !/catholic/i.test(this.value);
+    document.getElementById('highlandNote').hidden = !isHighland;
   });
 
   // Form submit - validate phones, then fetch POST to Netlify

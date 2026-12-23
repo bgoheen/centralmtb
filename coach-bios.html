@@ -271,6 +271,13 @@ a:focus-visible, button:focus-visible {
   filter: saturate(0.85);
   transition: filter var(--t-med) var(--ease);
 }
+.coach-card__photo { position: relative; }
+.coach-card__ribbon {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: var(--acid); color: #fff; text-align: center;
+  font-family: var(--display); font-weight: 800; font-size: 16px; line-height: 1;
+  letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 0;
+}
 .coach-card:hover .coach-card__img { filter: saturate(1); }
 
 .coach-card__body {
@@ -771,7 +778,7 @@ a:focus-visible, button:focus-visible {
         <div class="coach-card" onclick="openModal(this)" role="button" tabindex="0"
           data-name="Rebecca Goheen" data-pronouns="she/her" data-img="/coaches/rebecca-goheen.jpg"
           data-bio="Rebecca became a coach by accident - after buying her first mountain bike, she planned to ride solo while her sons practiced. Another coach on the team encouraged her to join as a parent coach, and she quickly fell in love with riding singletrack and supporting young riders as they discover the joy of the trail. As a coach, the highlight every year is watching the progress young riders make over the course of the season. She enjoys pointing that out and then observing their pride as they recognize it for themselves.">
-          <img class="coach-card__img" src="/coaches/rebecca-goheen.jpg" alt="Rebecca Goheen" loading="lazy">
+          <div class="coach-card__photo"><img class="coach-card__img" src="/coaches/rebecca-goheen.jpg" alt="Rebecca Goheen" loading="lazy"><span class="coach-card__ribbon">Head Coach</span></div>
           <div class="coach-card__body">
             <div class="coach-card__name">Rebecca Goheen</div>
             <div class="coach-card__pronouns">she/her</div>

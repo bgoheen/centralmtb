@@ -8,13 +8,14 @@ const https = require("https");
 // ---------------------------------------------------------------------------
 // Brevo send helper (uses their REST API directly — no SDK needed)
 // ---------------------------------------------------------------------------
-function sendEmail({ apiKey, from, to, subject, html }) {
+function sendEmail({ apiKey, from, to, replyTo, subject, html }) {
   return new Promise((resolve, reject) => {
     const payload = JSON.stringify({
       sender: from,
       to: to.map((email) => ({ email })),
       subject,
       htmlContent: html,
+      ...(replyTo ? { replyTo: { email: replyTo } } : {}),
     });
 
     const options = {
@@ -190,6 +191,7 @@ function buildApprovalEmail(season, data, draftText, siteUrl) {
   const riderPhone = data["Rider Phone"] || "";
   const riderEmail = data["Rider Email"] || "";
   const riderGrade = data["Rider Grade"] || "";
+  const riderSchool = escapeHtml(data["Rider School"] || "");
   const riderGender = data["Rider Gender"] || "";
   const p1First = data["Parent 1 First Name"] || "";
   const p1Last = data["Parent 1 Last Name"] || "";
@@ -249,6 +251,7 @@ function buildApprovalEmail(season, data, draftText, siteUrl) {
         <tr><td style="padding-right:16px;color:#777;">Phone</td><td>${riderPhone}</td></tr>
         <tr><td style="padding-right:16px;color:#777;">Email</td><td>${riderEmail}</td></tr>
         <tr><td style="padding-right:16px;color:#777;">Grade</td><td>${riderGrade}</td></tr>
+        <tr><td style="padding-right:16px;color:#777;">School</td><td>${riderSchool}</td></tr>
         <tr><td style="padding-right:16px;color:#777;">Gender</td><td>${riderGender}</td></tr>
 
         <tr><td colspan="2" style="padding-top:12px;"><strong style="color:#C2282D;font-size:13px;text-transform:uppercase;letter-spacing:0.04em;">Parent / Guardian 1</strong></td></tr>
@@ -348,6 +351,36 @@ function buildSurveyEmail(data) {
 }
 
 // ---------------------------------------------------------------------------
+// Sponsor inquiry email (sent to Ben + Rebecca)
+// ---------------------------------------------------------------------------
+const SPONSOR_FIELDS = ["Business Name", "Contact Name", "Email", "Phone", "Tier Interest", "Message"];
+
+function buildSponsorEmail(data) {
+  const rows = SPONSOR_FIELDS.map(
+    (f) => `
+        <tr><td style="padding:6px 16px 6px 0;color:#777;width:120px;vertical-align:top;">${escapeHtml(f)}</td><td style="padding:6px 0;">${escapeHtml(data[f] || "-").replace(/\n/g, "<br>")}</td></tr>`
+  ).join("");
+
+  return `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+  <div style="max-width:600px;margin:24px auto;background:#fff;border-radius:10px;overflow:hidden;">
+    <div style="background:#0f1114;padding:24px 32px;">
+      <h1 style="margin:0;color:#fff;font-size:20px;font-weight:700;">New Sponsor Inquiry: ${escapeHtml(data["Business Name"] || "Unknown")}</h1>
+    </div>
+    <div style="padding:16px 32px 24px;">
+      <table style="font-size:14px;color:#333;line-height:1.6;width:100%;border-collapse:collapse;">${rows}
+      </table>
+      <p style="margin:20px 0 0;font-size:13px;color:#999;">Reply to this email to answer them directly.</p>
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
+// ---------------------------------------------------------------------------
 // Handler
 // ---------------------------------------------------------------------------
 exports.handler = async (event) => {
@@ -378,6 +411,22 @@ exports.handler = async (event) => {
       return {
         statusCode: 200,
         body: JSON.stringify({ message: "Survey email sent." }),
+      };
+    }
+
+    // Sponsor form: send the inquiry to Ben + Rebecca and stop here
+    if (formName === "sponsor-central-mtb") {
+      await sendEmail({
+        apiKey,
+        from: { email: "hello@centralmtb.com", name: "Central MTB" },
+        to: [adminEmail, rebeccaEmail],
+        replyTo: data["Email"],
+        subject: `Sponsor Inquiry: ${data["Business Name"] || "Unknown"}`,
+        html: buildSponsorEmail(data),
+      });
+      return {
+        statusCode: 200,
+        body: JSON.stringify({ message: "Sponsor email sent." }),
       };
     }
 

@@ -276,6 +276,7 @@
           <tr><td class="label">Phone</td><td id="infoRiderPhone"></td></tr>
           <tr><td class="label">Email</td><td id="infoRiderEmail"></td></tr>
           <tr><td class="label">Grade</td><td id="infoGrade"></td></tr>
+          <tr><td class="label">School</td><td id="infoSchool"></td></tr>
           <tr><td class="label">Gender</td><td id="infoGender"></td></tr>
 
           <tr><td colspan="2" style="padding-top:12px;padding-bottom:4px;"><strong style="color:var(--red);font-size:12px;text-transform:uppercase;letter-spacing:0.04em;">Parent / Guardian 1</strong></td></tr>
@@ -380,6 +381,7 @@
     document.getElementById('infoRiderPhone').textContent = data['Rider Phone'] || '-';
     document.getElementById('infoRiderEmail').textContent = data['Rider Email'] || '-';
     document.getElementById('infoGrade').textContent = data['Rider Grade'] || '-';
+    document.getElementById('infoSchool').textContent = data['Rider School'] || '-';
     document.getElementById('infoGender').textContent = data['Rider Gender'] || '-';
 
     document.getElementById('infoP1Name').textContent = ((data['Parent 1 First Name'] || '') + ' ' + (data['Parent 1 Last Name'] || '')).trim() || '-';

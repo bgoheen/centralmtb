@@ -619,6 +619,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-bottom: 1px solid var(--line);
   transition: background var(--t-fast) var(--ease);
 }
+.cost-row--short { grid-template-columns: 1fr auto; }
 .cost-row:hover { background: rgba(245,245,245,0.02); }
 .cost-name {
   font-family: var(--display);
@@ -1154,77 +1155,44 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
       <div class="reveal">
         <h2 class="section__title">What it actually costs</h2>
         <p class="section__lede">
-          No surprise fees. Here's what's required, recommended, and optional.
+          No surprise fees. Here's what every rider needs.
         </p>
       </div>
 
       <div class="cost-table reveal">
-        <div class="cost-row">
-          <div class="cost-name">
-            Mountain Bike
-            <small>Hardtail or full suspension</small>
-          </div>
-          <span class="tag tag--req">Required</span>
-          <div class="cost-price">$500+</div>
-        </div>
-        <div class="cost-row">
-          <div class="cost-name">
-            Helmet
-            <small>MIPS recommended for added protection</small>
-          </div>
-          <span class="tag tag--req">Required</span>
-          <div class="cost-price">~$60</div>
-        </div>
-        <div class="cost-row">
-          <div class="cost-name">
-            League Registration
-            <small>Minnesota Cycling Association membership</small>
-          </div>
-          <span class="tag tag--req">Required</span>
-          <div class="cost-price">$125</div>
-        </div>
-        <div class="cost-row">
+        <div class="cost-row cost-row--short">
           <div class="cost-name">
             St.&nbsp;Paul Central Team Dues
             <small>Covers coaching, logistics, and team operations</small>
           </div>
-          <span class="tag tag--req">Required</span>
           <div class="cost-price">$90</div>
         </div>
-        <div class="cost-row">
+        <div class="cost-row cost-row--short">
           <div class="cost-name">
-            Cycling Gloves
-            <small>Protect your hands</small>
+            League Registration
+            <small>Minnesota Cycling Association membership</small>
           </div>
-          <span class="tag tag--rec">Recommended</span>
-          <div class="cost-price">~$25</div>
+          <div class="cost-price">$125</div>
         </div>
-        <div class="cost-row">
+        <div class="cost-row cost-row--short">
           <div class="cost-name">
-            Protective Eyewear
-            <small>Sunglasses or clear lenses for keeping dirt out</small>
+            Mountain Bike
+            <small>Hardtail or full suspension</small>
           </div>
-          <span class="tag tag--rec">Recommended</span>
-          <div class="cost-price">~$50</div>
+          <div class="cost-price">$500+</div>
         </div>
-        <div class="cost-row">
+        <div class="cost-row cost-row--short">
           <div class="cost-name">
-            Team Jersey
-            <small>Only required if you decide to race</small>
+            Helmet
+            <small>MIPS recommended for added protection</small>
           </div>
-          <span class="tag tag--opt">Optional</span>
           <div class="cost-price">~$60</div>
-        </div>
-        <div class="cost-row">
-          <div class="cost-name">
-            Season Race Entry
-            <small>Five races during the season</small>
-          </div>
-          <span class="tag tag--opt">Optional</span>
-          <div class="cost-price">$175+</div>
         </div>
       </div>
 
+      <p class="cost-note">
+        Gloves and eyewear are recommended. Racing is optional and costs extra. See the <a href="/parent-guide#costs" style="color:var(--acid-text); border-bottom:1px solid var(--acid-deep);">full cost list in the Parent Guide</a>.
+      </p>
       <p class="cost-note">
         Need help finding affordable gear? We've helped lots of families find used bikes and equipment. <a href="#" data-mail="hello" style="color:var(--acid-text); border-bottom:1px solid var(--acid-deep);">Get in touch</a> and we'll figure it out together.
       </p>
@@ -1296,7 +1264,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
             <span class="plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq__answer">
-            Team dues are $90 per rider plus a $125 league registration fee. Racing fees are separate and optional. The <a href="#costs">cost breakdown above</a> covers everything end-to-end, including&nbsp;gear&nbsp;estimates.
+            Team dues are $90 per rider plus a $125 league registration fee. Racing fees are separate and optional. The <a href="/parent-guide#costs">Parent Guide</a> has the full list, including&nbsp;gear&nbsp;estimates.
           </div>
         </details>
 
