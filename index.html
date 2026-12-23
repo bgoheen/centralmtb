@@ -351,19 +351,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: var(--bone);
   text-shadow: 0 2px 8px rgba(0,0,0,0.55);
 }
-.eyebrow .pill {
-  display: inline-block;
-  background: var(--acid);
-  color: var(--bone);
-  padding: 4px 10px;
-  border-radius: 3px;
-  font-weight: 900;
-  text-shadow: none;
-}
-.eyebrow .eyebrow__rest { display: none; color: var(--bone-dim); }
-@media (min-width: 720px) {
-  .eyebrow .eyebrow__rest { display: inline; }
-}
+.eyebrow .eyebrow__rest { color: var(--bone-dim); }
+/* Phones: no text above the headline */
+@media (max-width: 767px) { .eyebrow { display: none; } }
 .hero__sub {
   text-shadow: 0 2px 12px rgba(0,0,0,0.6);
 }
@@ -482,7 +472,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .stat__num .bar {
   display: inline-block; width: 0.24em; height: 0.085em;
   margin: 0 0.13em; vertical-align: 0.31em;
-  background: var(--acid);
+  background: var(--bone);
+}
+.stat__num .th {
+  display: inline-block; font-size: 0.4em; font-weight: 800; line-height: 0;
+  letter-spacing: 0.01em; text-transform: none;
+  vertical-align: 1.02em; margin-left: 0.08em;
 }
 .stat__label {
   font-family: var(--display);
@@ -987,8 +982,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: var(--bone); border-color: var(--acid); background: rgba(194,40,45,0.08);
 }
 
-/* Phones: same hero photo, shifted to show the rider's face */
-@media (max-width: 767px) { .hero__img img { object-position: 100% 0; } }
+/* Phones: rider right of center with the fist bump showing, photo fades to black behind the text */
+@media (max-width: 767px) {
+  .hero { min-height: max(calc(100svh - 95px), min(158vw, 640px)); }
+  .hero__img img {
+    position: absolute; top: 0; left: -100vw;
+    width: 211.8vw; max-width: none; height: auto;
+  }
+  .hero__img::after {
+    background:
+      linear-gradient(0deg, rgba(10,10,10,0.3) 0, rgba(10,10,10,0.3) 270px, rgba(10,10,10,0) 370px),
+      linear-gradient(180deg, rgba(10,10,10,0.3) 0, rgba(10,10,10,0.04) 37vw, rgba(10,10,10,0.12) 64vw, rgba(10,10,10,0.62) 88vw, rgba(10,10,10,0.88) 115vw, #0A0A0A 137vw);
+  }
+  .hero__inner { gap: 20px; padding-bottom: 28px; }
+}
 
 </style>
 </head>
@@ -1009,7 +1016,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   <section class="hero">
     <div class="hero__img">
       <picture>
-        <source media="(max-width:767px)" srcset="hero-mobile.jpg">
         <img src="/images/hero-desktop.jpg"
              alt="St. Paul Central youth mountain bikers racing at an MCA event in Minnesota"
              width="1920" height="1080"
@@ -1019,7 +1025,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
     <div class="hero__inner">
       <div class="eyebrow">
-        <span class="pill">Grades 6–12</span>
         <span class="eyebrow__rest">All Skill Levels · No Experience Needed</span>
       </div>
 
@@ -1052,7 +1057,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         <div class="stat__label"><span>Practices</span> <span>a week</span></div>
       </div>
       <div class="stat">
-        <div class="stat__num">6<span class="bar" aria-hidden="true"></span><span class="sr-only"> to </span>12</div>
+        <div class="stat__num">6<span class="th">th</span><span class="bar" aria-hidden="true"></span><span class="sr-only"> to </span>12<span class="th">th</span></div>
         <div class="stat__label"><span>Grades</span> <span>welcome</span></div>
       </div>
       <div class="stat">
