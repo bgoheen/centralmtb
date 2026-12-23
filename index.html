@@ -340,20 +340,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   display: grid;
   gap: 28px;
 }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 14px;
-  flex-wrap: wrap;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--bone);
-  text-shadow: 0 2px 8px rgba(0,0,0,0.55);
-}
-.eyebrow .eyebrow__rest { color: var(--bone-dim); }
-/* Phones: no text above the headline */
-@media (max-width: 767px) { .eyebrow { display: none; } }
 .hero__sub {
   text-shadow: 0 2px 12px rgba(0,0,0,0.6);
 }
@@ -982,6 +968,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: var(--bone); border-color: var(--acid); background: rgba(194,40,45,0.08);
 }
 
+/* Desktop: text sits above the fist bump so it shows. The padding follows the photo as it scales. */
+@media (min-width: 960px) and (min-aspect-ratio: 5/4) {
+  .hero { align-items: start; }
+  .hero__inner { padding-top: max(48px, calc(27.5vw - 335px)); }
+  .hero__img img { object-position: center 0; }
+}
+
 /* Phones: rider right of center with the fist bump showing, photo fades to black behind the text */
 @media (max-width: 767px) {
   .hero { min-height: max(calc(100svh - 95px), min(158vw, 640px)); }
@@ -1024,10 +1017,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     </div>
 
     <div class="hero__inner">
-      <div class="eyebrow">
-        <span class="eyebrow__rest">All Skill Levels · No Experience Needed</span>
-      </div>
-
       <p class="hero__title">The rides of <em>your</em> life</p>
 
       <div class="hero__sub">
