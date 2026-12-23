@@ -146,15 +146,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
   padding: clamp(24px, 3vw, 36px); position: relative;
   transition: border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease);
 }
-.tier-card--featured { border-color: var(--acid); }
-.tier-card--featured::before {
-  content: "Most Popular";
-  position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
-  background: var(--acid); color: var(--bone);
-  font-family: var(--display); font-weight: 700; font-size: 13px;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  padding: 5px 14px; border-radius: 0 0 8px 8px;
-}
 .tier-amount {
   font-family: var(--display); font-weight: 900;
   font-size: clamp(40px, 5vw, 60px); line-height: 1;
@@ -320,30 +311,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
         <p class="content-prose">Every tier makes a direct impact on student-athletes.</p>
         <div class="tier-grid">
           <div class="tier-card">
-            <div class="tier-amount">$100</div>
+            <div class="tier-amount">$250</div>
             <div class="tier-name">Trail Supporter</div>
             <ul class="tier-list">
               <li>Logo on team website</li>
               <li>Social media recognition</li>
             </ul>
           </div>
-          <div class="tier-card tier-card--featured">
-            <div class="tier-amount">$250</div>
+          <div class="tier-card">
+            <div class="tier-amount">$500</div>
             <div class="tier-name">Trailhead Partner</div>
             <ul class="tier-list">
-              <li>Logo on team website</li>
-              <li>Social media recognition</li>
+              <li>Everything in Trail Supporter</li>
               <li>Name on race day banner, seen by hundreds of students, parents, and volunteers at every race</li>
+              <li>Featured social media post about your business</li>
             </ul>
           </div>
           <div class="tier-card">
-            <div class="tier-amount">$500+</div>
+            <div class="tier-amount">$1,000</div>
             <div class="tier-name">Summit Sponsor</div>
             <ul class="tier-list">
-              <li>Logo on team website</li>
-              <li>Social media recognition</li>
-              <li>Name on race day banner</li>
-              <li>Featured social media post about your business</li>
+              <li>Everything in Trailhead Partner</li>
               <li>Premium banner placement at races</li>
               <li>Recognition at end-of-season team banquet</li>
             </ul>
@@ -352,8 +340,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
 
         <div class="custom-cta">
           <div class="custom-cta__body">
-            <h3>Want to do more?</h3>
-            <p>We are happy to work with businesses interested in a larger or custom partnership. In-kind donations of food, gear, or services are also welcome.</p>
+            <h3>Something else in mind?</h3>
+            <p>Any amount helps. We're also happy to set up a larger or custom partnership, and in-kind donations of food, gear, or services are welcome.</p>
           </div>
           <a href="#sponsor-form" class="btn btn--ghost">Get in Touch <span class="arrow" aria-hidden="true">→</span></a>
         </div>
@@ -402,10 +390,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
                   <label for="tier">Which level interests you?</label>
                   <select id="tier" name="Tier Interest">
                     <option value="">Select...</option>
-                    <option>$100 - Trail Supporter</option>
-                    <option>$250 - Trailhead Partner</option>
-                    <option>$500+ - Summit Sponsor</option>
-                    <option>Custom / In-Kind Partnership</option>
+                    <option>$250 - Trail Supporter</option>
+                    <option>$500 - Trailhead Partner</option>
+                    <option>$1,000 - Summit Sponsor</option>
+                    <option>Other Amount / Custom / In-Kind</option>
                     <option>Not sure yet</option>
                   </select>
                 </div>
