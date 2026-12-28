@@ -264,6 +264,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
 @media (min-width: 960px) { .spend-grid { grid-template-columns: repeat(4, 1fr); } }
 .note-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; padding: clamp(24px, 3vw, 36px); }
 .note-card h3 { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase; margin-bottom: 14px; }
+/* Tighter page top */
+.section--top { padding-top: clamp(28px, 3.5vw, 48px); }
+.pitch { gap: 28px; }
+.pitch .content-prose { font-size: clamp(17px, 1.5vw, 20px); }
+.pitch .side-photo { aspect-ratio: 16 / 9; object-position: center 15%; }
+@media (min-width: 960px) { .pitch { gap: clamp(40px, 5vw, 72px); } }
+.divider--tight { margin: clamp(28px, 3.5vw, 48px) 0; }
+/* Trailer highlight */
+.spend-card--wide { background: rgba(194,40,45,0.20); border-color: rgba(214,62,67,0.60); }
+.spend-card--wide p { color: var(--bone); }
 </style>
 </head>
 <body>
@@ -280,15 +290,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
     </div>
   </div>
 
-  <section class="section">
+  <section class="section section--top">
     <div class="wrap">
       <div class="content-narrow">
 
-        <div class="split split--center"><div><!-- Pitch -->
+        <div class="split split--center pitch"><div><!-- Pitch -->
         <p class="content-prose">Central MTB is a volunteer-run team of more than 50 riders in grades 6 through 12. We are not funded by the school. Families, sponsors and community partners keep us rolling.</p>
         <p class="content-prose" style="margin-top:14px">Sponsoring is good for your business too. Hundreds of people see our banner at races and they see a business that invests in kids.</p>
 
-        </div><img class="side-photo" src="/images/sponsor-race-day.jpg" alt="Central MTB riders smiling together on race day"></div><hr class="divider">
+        </div><img class="side-photo" src="/images/sponsor-race-day.jpg" alt="Central MTB riders smiling together on race day"></div><hr class="divider divider--tight">
 
         <!-- Where it goes -->
         <div class="section-head">
