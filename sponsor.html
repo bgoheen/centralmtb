@@ -174,8 +174,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
 .custom-cta h3 { font-family: var(--display); font-weight: 900; font-size: clamp(22px, 3vw, 34px); letter-spacing: 0; text-transform: uppercase; color: var(--bone); }
 .custom-cta p { font-size: 17px; line-height: 1.6; color: var(--bone-dim); }
 
-@media (min-width: 640px) { .spend-card--wide { grid-column: 1 / -1; } }
-
 /* Personal donations */
 .chip-in p { text-wrap: pretty; }
 .chip-in strong { color: var(--bone); }
@@ -272,8 +270,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
 @media (min-width: 960px) { .pitch { gap: clamp(40px, 5vw, 72px); } }
 .divider--tight { margin: clamp(28px, 3.5vw, 48px) 0; }
 /* Trailer highlight */
-.spend-card--wide { background: rgba(194,40,45,0.20); border-color: rgba(214,62,67,0.60); }
-.spend-card--wide p { color: var(--bone); }
+.spend-card--hot { background: rgba(194,40,45,0.20); border-color: rgba(214,62,67,0.60); }
+.spend-card--hot p { color: var(--bone); }
 </style>
 </head>
 <body>
@@ -305,25 +303,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           <h2>Where it goes</h2>
         </div>
         <div class="spend-grid">
-          <div class="spend-card spend-card--wide">
+          <div class="spend-card spend-card--hot">
             <h3>Team Trailer</h3>
-            <p>Our team grows every year and so does the gear. We're raising money for a trailer to haul it all to races.</p>
+            <p>We're raising money to haul our growing pile of gear to races.</p>
           </div>
           <div class="spend-card">
             <h3>Food &amp; Supplies</h3>
-            <p>Feeding riders and volunteers on race days.</p>
-          </div>
-          <div class="spend-card">
-            <h3>Tools &amp; Bike Maintenance</h3>
-            <p>Repair kits, tubes, pumps and shop supplies.</p>
+            <p>Race day food plus the tools and parts that keep bikes running.</p>
           </div>
           <div class="spend-card">
             <h3>Team Loaner Bikes</h3>
-            <p>Bikes for kids who don't have one.</p>
+            <p>Bikes to borrow so any kid can ride even without their own.</p>
           </div>
           <div class="spend-card">
             <h3>Rider Scholarships</h3>
-            <p>Covering fees so cost never keeps a kid from riding.</p>
+            <p>Help with fees so cost never keeps a kid from joining the team.</p>
           </div>
         </div>
 
