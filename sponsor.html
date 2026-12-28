@@ -174,6 +174,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
 .custom-cta h3 { font-family: var(--display); font-weight: 900; font-size: clamp(22px, 3vw, 34px); letter-spacing: 0; text-transform: uppercase; color: var(--bone); }
 .custom-cta p { font-size: 17px; line-height: 1.6; color: var(--bone-dim); }
 
+/* Personal donations */
+.chip-in p { text-wrap: pretty; }
+.chip-in strong { color: var(--bone); }
+.chip-in .btn { margin: 8px 0; }
+.chip-in { scroll-margin-top: 100px; }
+.chip-in__qr { display: none; width: 170px; text-align: center; }
+.chip-in__qr img { width: 170px; height: 170px; border-radius: 12px; }
+.chip-in__qr figcaption { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-dim); margin-top: 12px; }
+@media (min-width: 720px) { .chip-in__qr { display: block; } }
+
 /* Form */
 .form-section { margin-top: 36px; }
 .form-section-title { font-family: var(--display); font-weight: 800; font-size: clamp(18px, 2.5vw, 26px); letter-spacing: 0; text-transform: uppercase; color: var(--bone); padding-bottom: 12px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
@@ -344,6 +354,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
             <p>Any amount helps. We're also happy to set up a larger or custom partnership, and in-kind donations of food, gear, or services are welcome.</p>
           </div>
           <a href="#sponsor-form" class="btn btn--ghost">Get in Touch <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <!-- Personal donations -->
+        <div class="custom-cta chip-in" id="donate">
+          <div class="custom-cta__body">
+            <h3>Want to chip in personally?</h3>
+            <p>Donate any amount on Venmo to <strong>@CentralMTB</strong> and put "trailer" in the note. Every bit helps us get our gear to races.</p>
+            <div><a href="https://venmo.com/u/CentralMTB" target="_blank" rel="noopener" class="btn btn--primary">Donate on Venmo <span class="arrow" aria-hidden="true">→</span></a></div>
+            <p class="chip-in__match"><strong>Does your employer match donations?</strong> Email <a href="mailto:hello@centralmtb.com" class="content-link">hello@centralmtb.com</a> before you give and we'll tell you the best way to do it.</p>
+          </div>
+          <figure class="chip-in__qr"><img src="/images/venmo-qr-dark.png" alt="Venmo QR code for @CentralMTB" width="170" height="170" loading="lazy"><figcaption>Scan to donate</figcaption></figure>
         </div>
 
         <hr class="divider">
