@@ -9,8 +9,11 @@
 <link rel="canonical" href="https://centralmtb.com/">
 <meta property="og:title" content="St. Paul Central Mountain Bike Team | Youth Cycling Saint Paul MN">
 <meta property="og:description" content="Join a supportive community of riders grades 6–12. All skill levels welcome. Twin Cities trails. July–October season.">
-<meta property="og:image" content="https://centralmtb.com/images/hero-desktop.jpg">
+<meta property="og:image" content="https://centralmtb.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://centralmtb.com/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="St. Paul Central Mountain Bike Team">
 
@@ -24,7 +27,7 @@
   "sport": "Mountain biking",
   "url": "https://centralmtb.com/",
   "logo": "https://centralmtb.com/images/logo.png",
-  "image": "https://centralmtb.com/images/hero-desktop.jpg",
+  "image": "https://centralmtb.com/images/share.jpg",
   "email": "hello@centralmtb.com",
   "foundingDate": "2012",
   "address": { "@type": "PostalAddress", "addressLocality": "St. Paul", "addressRegion": "MN", "addressCountry": "US" },
@@ -483,53 +486,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ===========================================================
-   VIBE / ABOUT - asymmetric image + text
-   =========================================================== */
-.vibe { position: relative; }
-.vibe__topo { position: absolute; inset: 0; opacity: 0.05; }
-.vibe__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(40px, 6vw, 80px);
-  align-items: center;
-  position: relative;
-}
-@media (min-width: 960px) {
-  .vibe__grid { grid-template-columns: 1.05fr 1fr; }
-}
-.vibe__media {
-  position: relative;
-  /* no fixed aspect - let image dictate its own dimensions */
-}
-.vibe__media-frame {
-  position: relative;
-  width: 100%;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--ink-3);
-}
-.vibe__media-frame img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.vibe__media-frame::after {
-  content: "";
-  position: absolute; inset: 0;
-  box-shadow: inset 0 0 0 1px rgba(245,245,245,0.08);
-  border-radius: 14px;
-  pointer-events: none;
-}
-.vibe__body { display: grid; gap: 22px; }
-.vibe__body p {
-  font-size: clamp(17px, 1.4vw, 19px);
-  color: var(--bone-dim);
-  line-height: 1.65;
-  max-width: 56ch;
-}
-.vibe__body p strong { color: var(--bone); font-weight: 500; }
-
-/* ===========================================================
    THE DEAL - 3 numbered cards in zig-zag/staggered layout
    =========================================================== */
 .deal { background: var(--ink-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -621,22 +577,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: var(--bone-dim);
   margin-top: 4px;
 }
-.tag {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 5px 10px;
-  border-radius: 3px;
-  white-space: nowrap;
-  line-height: 1;
-  justify-self: start;
-}
-.tag--req  { background: var(--acid); color: var(--bone); border: 1px solid var(--acid); }
-.tag--rec  { background: transparent; color: var(--bone-dim); border: 1px solid var(--line-strong); }
-.tag--opt  { background: transparent; color: var(--bone-low); border: 1px solid var(--line); }
-.tag--race { background: var(--ink-3); color: var(--bone); }
 .cost-price {
   text-align: right;
   font-family: var(--display);
@@ -653,7 +593,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   }
   .cost-name  { grid-area: name; }
   .cost-price { grid-area: price; }
-  .tag        { grid-area: tag; justify-self: start; }
 }
 .cost-note {
   margin-top: 28px;
@@ -738,14 +677,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-radius: 18px;
   overflow: hidden;
   padding: 5%;
-}
-.heja__media::before {
-  content: "";
-  position: absolute; inset: 0;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none' stroke='%23C2282D' stroke-width='0.6' opacity='0.22'><circle cx='100' cy='100' r='30'/><circle cx='100' cy='100' r='55'/><circle cx='100' cy='100' r='80'/><circle cx='100' cy='100' r='105'/></g></svg>");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
 }
 .heja__media img {
   position: relative; z-index: 1;
@@ -913,23 +844,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ===========================================================
-   Scroll-reveal - minimal, JS-progressive enhancement
-   =========================================================== */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 800ms var(--ease), transform 800ms var(--ease);
-  will-change: opacity, transform;
-}
-.reveal.is-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
-
-/* ===========================================================
    Mobile text bumps - lift floor sizes only, desktop unchanged
    =========================================================== */
 @media (max-width: 767px) {
@@ -937,7 +851,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
   /* Section lede / sub paragraphs */
   .section__lede { font-size: 18px; }
-  .vibe__body p  { font-size: 18px; }
   .hero__sub     { font-size: 18px; }
 
   /* Card body copy */
@@ -991,6 +904,52 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 </style>
+<!-- Site footer styles: same on every page -->
+<style>
+.footer-treeline {
+  display: block;
+  line-height: 0;
+  background: #C2282D;
+  margin-top: -2px;
+}
+.footer-treeline img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cta-final { padding-bottom: 20px !important; }
+.footer {
+  border-top: none !important;
+}
+.footer__brand-link {
+  display: inline-block;
+  line-height: 0;
+}
+.footer__brand { display: flex; align-items: center; gap: 22px; }
+.footer__brand-link { flex: none; }
+.footer__brand img { height: 96px !important; margin: 0 !important; max-width: none; }
+.footer__brand p { font-size: 15px !important; line-height: 1.6 !important; max-width: 34ch !important; color: #BABABA !important; }
+.footer__inner { grid-template-columns: 1fr 1fr; gap: 36px 24px !important; }
+.footer__inner > div:first-child { grid-column: 1 / -1; }
+.footer__bottom { display: grid !important; justify-content: stretch !important; justify-items: start; gap: 16px !important; }
+/* Phones: social links fill the fourth spot in the grid. Wider screens: icon buttons in the bottom row */
+.footer__social { display: none !important; }
+.footer__follow a svg { display: inline-block; vertical-align: middle; margin: -4px 10px -2px 0; }
+.footer__made svg { display: inline-block; vertical-align: -2px; margin: 0 2px; }
+@media (min-width: 720px) {
+  .footer__inner { grid-template-columns: repeat(3, 1fr); }
+  .footer__bottom { grid-template-columns: auto 1fr auto; align-items: center; }
+  .footer__copy, .footer__made { white-space: nowrap; }
+  .footer__made { justify-self: center; }
+  .footer__follow { display: none; }
+  .footer__social { display: flex !important; margin: 0 !important; justify-self: end; }
+}
+@media (min-width: 960px) {
+  .footer__inner { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 40px clamp(48px, 6vw, 96px) !important; align-items: start; }
+  .footer__inner > div:first-child { grid-column: auto; align-self: center; }
+  .footer__bottom { grid-template-columns: 1fr auto 1fr; }
+}
+</style>
 </head>
 <body>
 
@@ -1000,7 +959,39 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 <!-- Nav -->
 
-<script src="/includes/header.js"></script>
+<!-- Site menu: same on every page -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="/" class="brand" aria-label="Central MTB Home">
+      <img src="/images/logo.png" alt="St. Paul Central MTB logo">
+    </a>
+
+    <div class="nav__links">
+      <a href="/parent-guide">Parent Guide</a>
+      <a href="/equipment-guide">Equipment Guide</a>
+      <a href="/coach-bios">Coaches</a>
+      <a href="/media">Media</a>
+    </div>
+
+    <div class="nav__cta">
+      <a href="/join" class="btn btn--primary btn--small">Join the Team <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false" data-menu-open>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="sheet" data-sheet aria-hidden="true" role="dialog" aria-label="Navigation menu">
+  <button class="sheet__close" aria-label="Close menu" data-menu-close>&times;</button>
+  <a href="/">Home</a>
+  <a href="/parent-guide">Parent Guide</a>
+  <a href="/equipment-guide">Equipment Guide</a>
+  <a href="/coach-bios">Coaches</a>
+  <a href="/media">Media</a>
+  <a href="/join" style="color:var(--acid);">Join the Team</a>
+</div>
+<!-- End site menu -->
 
 
 <main id="main">
@@ -1074,7 +1065,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   <!-- HOW IT WORKS -->
   <section class="section deal" id="how-it-works">
     <div class="wrap">
-      <div class="deal__header reveal">
+      <div class="deal__header">
         <div>
           <h2 class="section__title">How it works</h2>
         </div>
@@ -1084,7 +1075,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
       </div>
 
       <div class="deal__grid">
-        <article class="card card--1 reveal">
+        <article class="card card--1">
           <div class="card__head">
           <div class="card__icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -1098,7 +1089,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
           </ul>
         </article>
 
-        <article class="card card--2 reveal">
+        <article class="card card--2">
           <div class="card__head">
           <div class="card__icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
@@ -1112,7 +1103,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
           </ul>
         </article>
 
-        <article class="card card--3 reveal">
+        <article class="card card--3">
           <div class="card__head">
           <div class="card__icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 4 3 6 3s6-2 6-3v-5"/></svg>
@@ -1126,7 +1117,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
           </ul>
         </article>
 
-        <article class="card card--4 reveal">
+        <article class="card card--4">
           <div class="card__head">
           <div class="card__icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
@@ -1146,14 +1137,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   <!-- COSTS -->
   <section class="section costs" id="costs">
     <div class="wrap">
-      <div class="reveal">
+      <div>
         <h2 class="section__title">What it actually costs</h2>
         <p class="section__lede">
           No surprise fees. Here's what every rider needs.
         </p>
       </div>
 
-      <div class="cost-table reveal">
+      <div class="cost-table">
         <div class="cost-row cost-row--short">
           <div class="cost-name">
             St.&nbsp;Paul Central Team Dues
@@ -1196,11 +1187,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   <!-- FAQ -->
   <section class="section faq" id="faq">
     <div class="wrap">
-      <div class="reveal">
+      <div>
         <h2 class="section__title">Common questions</h2>
       </div>
 
-      <div class="faq__list reveal">
+      <div class="faq__list">
 
         <details class="faq__item">
           <summary>
@@ -1271,11 +1262,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     <div class="wrap">
       <div class="heja__grid">
 
-        <div class="heja__media reveal">
+        <div class="heja__media">
           <img src="/images/heja.png" alt="Heja app showing St. Paul Central MTB practice notifications and event calendar" loading="lazy">
         </div>
 
-        <div class="heja__body reveal">
+        <div class="heja__body">
           <h2 class="section__title">No email clutter, just Heja</h2>
           <p class="section__lede" style="margin-top:0;">
             All communication happens in Heja, a free team app. If practice moves or gets rained out, you'll know right away.
@@ -1311,19 +1302,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   <!-- GALLERY -->
   <section class="section gallery">
     <div class="wrap">
-      <div class="reveal">
+      <div>
         <h2 class="section__title">Life on the trails</h2>
       </div>
 
       <div class="gallery__grid">
-        <div class="gallery__item g-marshal reveal"><img src="/images/trail-marshal.jpg" alt="Central MTB racer rounding a red dirt corner as a course marshal waves a flag" loading="lazy"></div>
-        <div class="gallery__item g-hammocks reveal"><img src="/images/trail-hammocks.jpg" alt="Central MTB riders laughing together in hammocks between races" loading="lazy"></div>
-        <div class="gallery__item g-flag reveal"><img src="/images/trail-flag.jpg" alt="Central MTB riders with medals and the SPC MTB skull and crossbones flag" loading="lazy"></div>
-        <div class="gallery__item g-sprint reveal"><img src="/images/trail-sprint.jpg" alt="Central MTB rider in a sprint finish past the crowd" loading="lazy"></div>
-        <div class="gallery__item g-coach reveal"><img src="/images/trail-coach.jpg" alt="Central MTB coach talking with a rider before a race" loading="lazy"></div>
-        <div class="gallery__item g-woods reveal"><img src="/images/trail-woods.jpg" alt="Central MTB rider leading two racers down a wooded singletrack" loading="lazy"></div>
-        <div class="gallery__item g-duo reveal"><img src="/images/trail-duo.jpg" alt="Two Central MTB teammates racing shoulder to shoulder at the front of the pack" loading="lazy"></div>
-        <div class="gallery__item g-overlook reveal"><img src="/images/trail-overlook.jpg" alt="Central MTB riders and coaches at a lake overlook during team camp" loading="lazy"></div>
+        <div class="gallery__item g-marshal"><img src="/images/trail-marshal.jpg" alt="Central MTB racer rounding a red dirt corner as a course marshal waves a flag" loading="lazy"></div>
+        <div class="gallery__item g-hammocks"><img src="/images/trail-hammocks.jpg" alt="Central MTB riders laughing together in hammocks between races" loading="lazy"></div>
+        <div class="gallery__item g-flag"><img src="/images/trail-flag.jpg" alt="Central MTB riders with medals and the SPC MTB skull and crossbones flag" loading="lazy"></div>
+        <div class="gallery__item g-sprint"><img src="/images/trail-sprint.jpg" alt="Central MTB rider in a sprint finish past the crowd" loading="lazy"></div>
+        <div class="gallery__item g-coach"><img src="/images/trail-coach.jpg" alt="Central MTB coach talking with a rider before a race" loading="lazy"></div>
+        <div class="gallery__item g-woods"><img src="/images/trail-woods.jpg" alt="Central MTB rider leading two racers down a wooded singletrack" loading="lazy"></div>
+        <div class="gallery__item g-duo"><img src="/images/trail-duo.jpg" alt="Two Central MTB teammates racing shoulder to shoulder at the front of the pack" loading="lazy"></div>
+        <div class="gallery__item g-overlook"><img src="/images/trail-overlook.jpg" alt="Central MTB riders and coaches at a lake overlook during team camp" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -1375,11 +1366,69 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     });
   })();
 
-  // ---- Show all reveal elements immediately ----
-  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-in'); });
 </script>
 
 
-<script src="/includes/footer.js"></script>
+<!-- Site footer: same on every page -->
+<div class="footer-treeline" aria-hidden="true"><img src="/images/treeline.png" alt=""></div>
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__brand">
+        <a href="/" aria-label="Central MTB Home" class="footer__brand-link">
+          <img src="/images/logo.png" alt="St. Paul Central Mountain Bike Team" width="127" height="240">
+        </a>
+        <p>Youth mountain biking for grades 6&ndash;12.<br>A volunteer-run program affiliated with the Minnesota Cycling Association.</p>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>Ride</h4>
+      <ul>
+        <li><a href="/try-it-ride">Try-It-Ride</a></li>
+        <li><a href="/girls">Girls Try-It-Ride</a></li>
+        <li><a href="/parent-guide">Parent Guide</a></li>
+        <li><a href="/equipment-guide">Equipment Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>The Team</h4>
+      <ul>
+        <li><a href="/coach-bios">Coach Bios</a></li>
+        <li><a href="/captain">Captain Application</a></li>
+        <li><a href="/lettering-criteria">Lettering Criteria</a></li>
+        <li><a href="/media">Media</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="/sponsor">Become a Sponsor</a></li>
+        <li><a href="https://shop.centralmtb.com/">Shop</a></li>
+        <li><a href="#" data-mail="hello">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer__col footer__follow">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/spcmtb_official" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@centralmtb" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__copy">&copy; <span id="footer-year">2026</span> St.&nbsp;Paul Central Mountain Bike Team</span>
+    <span class="footer__made">Made with <svg width="15" height="15" viewBox="0 0 24 24" fill="#C2282D" role="img" aria-label="love"><path d="M12 21s-9.5-5.9-9.5-12.6A5.4 5.4 0 0 1 12 5a5.4 5.4 0 0 1 9.5 3.4C21.5 15.1 12 21 12 21z"/></svg> and dirt in Minnesota</span>
+    <div class="footer__social">
+      <a href="https://www.instagram.com/spcmtb_official" target="_blank" rel="noopener" aria-label="Central MTB on Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@centralmtb" target="_blank" rel="noopener" aria-label="Central MTB on TikTok">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+<!-- End site footer -->
+<script src="/includes/site.js"></script>
 </body>
 </html>
