@@ -175,9 +175,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
 .custom-cta p { font-size: 17px; line-height: 1.6; color: var(--bone-dim); }
 
 /* Personal donations */
+.chip-in p { text-wrap: pretty; }
 .chip-in strong { color: var(--bone); }
 .chip-in .btn { margin: 8px 0; }
-.chip-in__qr { display: none; width: 220px; height: auto; border-radius: 10px; }
+.chip-in { scroll-margin-top: 100px; }
+.chip-in__qr { display: none; width: 170px; text-align: center; }
+.chip-in__qr img { width: 170px; height: 170px; border-radius: 12px; }
+.chip-in__qr figcaption { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-dim); margin-top: 12px; }
 @media (min-width: 720px) { .chip-in__qr { display: block; } }
 
 /* Form */
@@ -360,7 +364,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
             <div><a href="https://venmo.com/u/CentralMTB" target="_blank" rel="noopener" class="btn btn--primary">Donate on Venmo <span class="arrow" aria-hidden="true">→</span></a></div>
             <p class="chip-in__match"><strong>Does your employer match donations?</strong> Email <a href="mailto:hello@centralmtb.com" class="content-link">hello@centralmtb.com</a> before you give and we'll tell you the best way to do it.</p>
           </div>
-          <img class="chip-in__qr" src="/venmo-qr.jpeg" alt="Venmo QR code for @CentralMTB" width="220" height="227" loading="lazy">
+          <figure class="chip-in__qr"><img src="/images/venmo-qr-dark.png" alt="Venmo QR code for @CentralMTB" width="170" height="170" loading="lazy"><figcaption>Scan to donate</figcaption></figure>
         </div>
 
         <hr class="divider">
