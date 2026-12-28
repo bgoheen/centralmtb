@@ -174,6 +174,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
 .custom-cta h3 { font-family: var(--display); font-weight: 900; font-size: clamp(22px, 3vw, 34px); letter-spacing: 0; text-transform: uppercase; color: var(--bone); }
 .custom-cta p { font-size: 17px; line-height: 1.6; color: var(--bone-dim); }
 
+@media (min-width: 640px) { .spend-card--wide { grid-column: 1 / -1; } }
+
 /* Personal donations */
 .chip-in p { text-wrap: pretty; }
 .chip-in strong { color: var(--bone); }
@@ -283,9 +285,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
       <div class="content-narrow">
 
         <div class="split split--center"><div><!-- Pitch -->
-        <p class="content-prose">The St. Paul Central Mountain Bike Team is a volunteer-run program serving roughly 50 student-athletes in grades 6 through 12 across the St. Paul school district. We are not funded by the school. Every dollar that keeps this team running comes from families, community partners, and sponsors like you.</p>
-        <p class="content-prose" style="margin-top:14px">Your sponsorship reaches far beyond the riders. Parents, siblings, and volunteers show up every week at practices and at races across the metro all season long. When your name is on our banner, hundreds of people see it - and they see a business that invests in kids.</p>
-        <p class="content-prose" style="margin-top:14px">This is not a donation. It is a partnership. You help us cover the real costs of running a youth cycling team, and we put your business in front of an engaged, community-minded audience.</p>
+        <p class="content-prose">Central MTB is a volunteer-run team of more than 50 riders in grades 6 through 12. We are not funded by the school. Families, sponsors and community partners keep us rolling.</p>
+        <p class="content-prose" style="margin-top:14px">Sponsoring is good for your business too. Hundreds of people see our banner at races and they see a business that invests in kids.</p>
 
         </div><img class="side-photo" src="/images/sponsor-race-day.jpg" alt="Central MTB riders smiling together on race day"></div><hr class="divider">
 
@@ -294,21 +295,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           <h2>Where it goes</h2>
         </div>
         <div class="spend-grid">
+          <div class="spend-card spend-card--wide">
+            <h3>Team Trailer</h3>
+            <p>Our team grows every year and so does the gear. We're raising money for a trailer to haul it all to races.</p>
+          </div>
           <div class="spend-card">
             <h3>Food &amp; Supplies</h3>
-            <p>Feeding riders and volunteers at all-day race events throughout the season.</p>
+            <p>Feeding riders and volunteers on race days.</p>
           </div>
           <div class="spend-card">
             <h3>Tools &amp; Bike Maintenance</h3>
-            <p>Trail-side repair kits, spare tubes, pumps, and workshop supplies to keep riders rolling.</p>
+            <p>Repair kits, tubes, pumps and shop supplies.</p>
           </div>
           <div class="spend-card">
             <h3>Team Loaner Bikes</h3>
-            <p>Purchasing bikes so that any student can ride regardless of what they own.</p>
+            <p>Bikes for kids who don't have one.</p>
           </div>
           <div class="spend-card">
             <h3>Rider Scholarships</h3>
-            <p>Covering registration fees so cost is never the reason a kid misses the season.</p>
+            <p>Covering fees so cost never keeps a kid from riding.</p>
           </div>
         </div>
 
@@ -318,7 +323,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
         <div class="section-head">
           <h2>Choose your level</h2>
         </div>
-        <p class="content-prose">Every tier makes a direct impact on student-athletes.</p>
         <div class="tier-grid">
           <div class="tier-card">
             <div class="tier-amount">$250</div>
@@ -333,8 +337,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
             <div class="tier-name">Trailhead Partner</div>
             <ul class="tier-list">
               <li>Everything in Trail Supporter</li>
-              <li>Name on race day banner, seen by hundreds of students, parents, and volunteers at every race</li>
-              <li>Featured social media post about your business</li>
+              <li>Name on our race day banner</li>
+              <li>Social media post about your business</li>
             </ul>
           </div>
           <div class="tier-card">
@@ -351,7 +355,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
         <div class="custom-cta">
           <div class="custom-cta__body">
             <h3>Something else in mind?</h3>
-            <p>Any amount helps. We're also happy to set up a larger or custom partnership, and in-kind donations of food, gear, or services are welcome.</p>
+            <p>Any amount helps. We also welcome custom sponsorships and donated food, gear or services.</p>
           </div>
           <a href="#sponsor-form" class="btn btn--ghost">Get in Touch <span class="arrow" aria-hidden="true">→</span></a>
         </div>
@@ -373,7 +377,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
         <div class="split"><div><div class="section-head" id="sponsor-form">
           <h2>Let's connect</h2>
         </div>
-        <p class="content-prose">Interested in sponsoring the team? Fill out the form below and we will follow up to get things rolling.</p>
+        <p class="content-prose">Fill out the form and we'll be in touch.</p>
 
         <div id="formWrap">
           <form name="sponsor-central-mtb" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="sponsorForm">
@@ -436,8 +440,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           <p>We received your inquiry and will follow up soon. We appreciate your support of Central MTB.</p>
         </div>
 
-        </div><aside class="sticky note-card"><h3>Prefer email?</h3><p class="content-prose" style="margin-top:0">Rather just send an email? Reach us at <a href="mailto:hello@centralmtb.com" class="content-link">hello@centralmtb.com</a>.</p>
-        <p class="content-prose" style="margin-top:14px">Every dollar goes directly to supporting student-athletes. Central MTB is a 100% volunteer-run program with no paid staff.</p></aside></div>
+        </div><aside class="sticky note-card"><h3>Prefer email?</h3><p class="content-prose" style="margin-top:0">Write to us at <a href="mailto:hello@centralmtb.com" class="content-link">hello@centralmtb.com</a>. We're 100% volunteer-run with no paid staff.</p></aside></div>
 
       </div>
     </div>
@@ -447,7 +450,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
     <div class="cta-final__topo" aria-hidden="true"></div>
     <div class="cta-final__inner">
       <h2>Want to learn more first?</h2>
-      <p>See how the team operates, who we are, and why local businesses choose to ride with us.</p>
+      <p>Meet our coaches and see the team in action.</p>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
         <a href="/coach-bios" class="btn btn--primary">Meet the Coaches <span class="arrow" aria-hidden="true">→</span></a>
         <a href="/media" class="btn btn--ghost">See Us in Action</a>
