@@ -337,7 +337,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
           <h2>2026 Season Highlights</h2>
         </div>
         <div class="video-wrap">
-          <iframe src="https://www.youtube-nocookie.com/embed/UnIwv_7G2Ok?rel=0"
+          <iframe id="yt-2026" src="https://www.youtube-nocookie.com/embed/UnIwv_7G2Ok?rel=0&amp;enablejsapi=1"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
@@ -527,5 +527,32 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-
 </footer>
 <!-- End site footer -->
 <script src="/includes/site.js"></script>
+<script>
+  // Start the YouTube video with captions off. Viewers can still turn them on with the CC button.
+  (function () {
+    var frame = document.getElementById("yt-2026");
+    if (!frame) return;
+    var done = false, connected = false, tries = 0;
+    function send(msg) {
+      msg.id = 1;
+      msg.channel = "widget";
+      frame.contentWindow.postMessage(JSON.stringify(msg), "https://www.youtube-nocookie.com");
+    }
+    window.addEventListener("message", function (e) {
+      if (done || e.source !== frame.contentWindow || e.origin !== "https://www.youtube-nocookie.com") return;
+      var data;
+      try { data = JSON.parse(e.data); } catch (err) { return; }
+      connected = true;
+      if (data.event === "apiInfoDelivery" && data.info && data.info.captions) {
+        done = true;
+        send({ event: "command", func: "setOption", args: ["captions", "track", {}] });
+      }
+    });
+    var timer = setInterval(function () {
+      if (connected || ++tries > 120) return clearInterval(timer);
+      send({ event: "listening" });
+    }, 500);
+  })();
+</script>
 </body>
 </html>
